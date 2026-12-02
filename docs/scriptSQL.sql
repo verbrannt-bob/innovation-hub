@@ -1,6 +1,9 @@
 USE master
 GO
 
+DROP DATABASE IF EXISTS DBInnovationHub
+GO
+
 CREATE DATABASE DBInnovationHub
 GO
 
@@ -8,159 +11,164 @@ USE DBInnovationHub
 GO
 
 CREATE TABLE Competencia(
-	idCompetencia INT IDENTITY(1,1) PRIMARY KEY,
-	nombre VARCHAR(100) NOT NULL
+	CompetenciaId INT IDENTITY(1,1) PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL
 )
 
 CREATE TABLE Interes(
-	idInteres INT IDENTITY(1,1) PRIMARY KEY,
-	nombre VARCHAR(100) NOT NULL
+	InteresId INT IDENTITY(1,1) PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL
 )
 
 CREATE TABLE Disponibilidad(
-	idDisponibilidad INT IDENTITY(1,1) PRIMARY KEY,
-	nombre VARCHAR(50) NOT NULL,
-	detalles VARCHAR(100) NOT NULL
+	DisponibilidadId INT IDENTITY(1,1) PRIMARY KEY,
+	Nombre VARCHAR(50) NOT NULL,
+	Detalles VARCHAR(100) NOT NULL
 )
 
 CREATE TABLE Usuario(
-	idUsuario INT IDENTITY(1,1) PRIMARY KEY,
-	email VARCHAR(50) NOT NULL UNIQUE,
-	nombre VARCHAR(50) NOT NULL,
-	apellido1 VARCHAR(50) NOT NULL,
-	apellido2 VARCHAR(50),
-	password VARCHAR(50) NOT NULL,
-	tipo VARCHAR(20) NOT NULL,
-	carrera VARCHAR(50) NOT NULL,
-	fechaRegistro DATE NOT NULL,
-	estado VARCHAR(20) NOT NULL,
-	idDisponibilidad INT NOT NULL,
-	disponibilidadDetalles VARCHAR(100),
-	descripcion VARCHAR(255) NOT NULL
+	UsuarioId INT IDENTITY(1,1) PRIMARY KEY,
+	Email VARCHAR(50) NOT NULL UNIQUE,
+	Nombre VARCHAR(50) NOT NULL,
+	Apellido1 VARCHAR(50) NOT NULL,
+	Apellido2 VARCHAR(50),
+	Password VARCHAR(50) NOT NULL,
+	Tipo VARCHAR(20) NOT NULL,
+	Carrera VARCHAR(50) NOT NULL,
+	FechaRegistro DATE NOT NULL,
+	Estado VARCHAR(20) NOT NULL,
+	DisponibilidadId INT NOT NULL,
+	DisponibilidadDetalles VARCHAR(100),
+	Descripcion VARCHAR(255) NOT NULL
 )
 
 ALTER TABLE Usuario
-ADD CONSTRAINT FK_UsuarioIdDisponibilidad FOREIGN KEY(idDisponibilidad) REFERENCES Disponibilidad(idDisponibilidad),
-	CONSTRAINT CK_UsuarioTipo CHECK(tipo IN ('Estudiante', 'Docente', 'Administrativo')),
-	CONSTRAINT CK_UsuarioEstado CHECK(estado IN ('Activa', 'Inactiva'))
+ADD CONSTRAINT FK_UsuarioDisponibilidadId FOREIGN KEY(DisponibilidadId) REFERENCES Disponibilidad(DisponibilidadId),
+	CONSTRAINT CK_UsuarioTipo CHECK(Tipo IN ('Estudiante', 'Docente', 'Administrativo')),
+	CONSTRAINT CK_UsuarioEstado CHECK(Estado IN ('Activa', 'Inactiva'))
 
 CREATE TABLE UsuarioCompetencia(
-	idUsuario INT NOT NULL,
-	idCompetencia INT NOT NULL,
-	nivel VARCHAR(50) NOT NULL
+	UsuarioId INT NOT NULL,
+	CompetenciaId INT NOT NULL,
+	Nivel VARCHAR(50) NOT NULL,
+	PRIMARY KEY (UsuarioId, CompetenciaId)
 )
 
 ALTER TABLE UsuarioCompetencia
-ADD CONSTRAINT FK_UsuarioCompetenciaIdUsuario FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario),
-	CONSTRAINT FK_UsuarioCompetenciaIdCompetencia FOREIGN KEY(idCompetencia) REFERENCES Competencia(idCompetencia),
-	CONSTRAINT CK_UsuarioCompetenciaNivel CHECK(nivel IN ('Básico', 'Intermedio', 'Avanzado'))
+ADD CONSTRAINT FK_UsuarioCompetenciaUsuarioId FOREIGN KEY(UsuarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT FK_UsuarioCompetenciaCompetenciaId FOREIGN KEY(CompetenciaId) REFERENCES Competencia(CompetenciaId),
+	CONSTRAINT CK_UsuarioCompetenciaNivel CHECK(Nivel IN ('BÃ¡sico', 'Intermedio', 'Avanzado'))
 
 CREATE TABLE UsuarioInteres(
-	idUsuario INT NOT NULL,
-	idInteres INT NOT NULL
+	UsuarioId INT NOT NULL,
+	InteresId INT NOT NULL,
+	PRIMARY KEY (UsuarioId, InteresId)
 )
 
 ALTER TABLE UsuarioInteres
-ADD CONSTRAINT FK_UsuarioInteresIdUsuario FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario),
-	CONSTRAINT FK_UsuarioInteresIdInteres FOREIGN KEY(idInteres) REFERENCES Interes(idInteres)
+ADD CONSTRAINT FK_UsuarioInteresUsuarioId FOREIGN KEY(UsuarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT FK_UsuarioInteresInteresId FOREIGN KEY(InteresId) REFERENCES Interes(InteresId)
 
 CREATE TABLE Iniciativa(
-	idIniciativa INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
-	titulo VARCHAR(50) NOT NULL,
-	resumen VARCHAR(512) NOT NULL,
-	descripcion VARCHAR(1024) NOT NULL,
-	problema VARCHAR(512) NOT NULL,
-	beneficiados VARCHAR(512) NOT NULL,
-	categoria VARCHAR(50) NOT NULL,
-	cantidadIntegrantes INT NOT NULL,
-	visibilidad VARCHAR(50) NOT NULL,
-	estado VARCHAR(50) NOT NULL,
-	idPropietario INT NOT NULL,
-	fechaCreacion DATE NOT NULL,
-	fechaUltimaModificacion DATE NOT NULL
+	IniciativaId INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
+	Titulo VARCHAR(50) NOT NULL,
+	Resumen VARCHAR(512) NOT NULL,
+	Descripcion VARCHAR(1024) NOT NULL,
+	Problema VARCHAR(512) NOT NULL,
+	Beneficiados VARCHAR(512) NOT NULL,
+	Categoria VARCHAR(50) NOT NULL,
+	CantidadIntegrantes INT NOT NULL,
+	Visibilidad VARCHAR(50) NOT NULL,
+	Estado VARCHAR(50) NOT NULL,
+	PropietarioId INT NOT NULL,
+	FechaCreacion DATE NOT NULL,
+	FechaUltimaModificacion DATE NOT NULL
 )
 
 ALTER TABLE Iniciativa
-ADD CONSTRAINT FK_IniciativaIdPropietario FOREIGN KEY(idPropietario) REFERENCES Usuario(idUsuario),
-	CONSTRAINT CK_IniciativaCategoria CHECK(categoria IN ('Tecnología', 'Educación', 'Sostenibilidad', 'Impacto Social', 'Negocios y emprendimiento', 'Salud y bienestar', 'Cultura y creatividad' ,'Otro')),
-	CONSTRAINT CK_IniciativaVisibilidad CHECK(visibilidad IN ('Pública', 'Institucional', 'Restringida', 'Privada')),
-	CONSTRAINT CK_IniciativaEstado CHECK(estado IN ('Borrador', 'Publicada', 'En formación de equipo', 'Convertida de proyecto', 'Archivada'))
+ADD CONSTRAINT FK_IniciativaPropietarioId FOREIGN KEY(PropietarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT CK_IniciativaCategoria CHECK(Categoria IN ('TecnologÃ­a', 'EducaciÃ³n', 'Sostenibilidad', 'Impacto Social', 'Negocios y emprendimiento', 'Salud y bienestar', 'Cultura y creatividad', 'Otro')),
+	CONSTRAINT CK_IniciativaVisibilidad CHECK(Visibilidad IN ('PÃºblica', 'Institucional', 'Restringida', 'Privada')),
+	CONSTRAINT CK_IniciativaEstado CHECK(Estado IN ('Borrador', 'Publicada', 'En formaciÃ³n de equipo', 'Convertida de proyecto', 'Archivada'))
 
 CREATE TABLE IniciativaCompetencia (
-	idIniciativa INT NOT NULL,
-	idCompetencia INT NOT NULL
+	IniciativaId INT NOT NULL,
+	CompetenciaId INT NOT NULL,
+	PRIMARY KEY (IniciativaId, CompetenciaId)
 )
 
 ALTER TABLE IniciativaCompetencia
-ADD CONSTRAINT FK_IniciativaCompetenciaIdIniciativa FOREIGN KEY(idIniciativa) REFERENCES Iniciativa(idIniciativa),
-	CONSTRAINT FK_IniciativaCompetenciaIdCompetencia FOREIGN KEY(idCompetencia) REFERENCES Competencia(idCompetencia)
+ADD CONSTRAINT FK_IniciativaCompetenciaIniciativaId FOREIGN KEY(IniciativaId) REFERENCES Iniciativa(IniciativaId),
+	CONSTRAINT FK_IniciativaCompetenciaCompetenciaId FOREIGN KEY(CompetenciaId) REFERENCES Competencia(CompetenciaId)
 
 CREATE TABLE IniciativaMiembro(
-	idIniciativa INT NOT NULL,
-	idMiembro INT NOT NULL
+	IniciativaId INT NOT NULL,
+	MiembroId INT NOT NULL,
+	PRIMARY KEY (IniciativaId, MiembroId)
 )
 
 ALTER TABLE IniciativaMiembro
-ADD CONSTRAINT FK_IniciativaMiembroIdIniciativa FOREIGN KEY(idIniciativa) REFERENCES Iniciativa(idIniciativa),
-	CONSTRAINT FK_IniciativaMiembroIdMiembro FOREIGN KEY(idMiembro) REFERENCES Usuario(idUsuario)
+ADD CONSTRAINT FK_IniciativaMiembroIniciativaId FOREIGN KEY(IniciativaId) REFERENCES Iniciativa(IniciativaId),
+	CONSTRAINT FK_IniciativaMiembroMiembroId FOREIGN KEY(MiembroId) REFERENCES Usuario(UsuarioId)
 
 CREATE TABLE Etiqueta(
-	idEtiqueta INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-	idIniciativa INT NOT NULL,
-	nombre VARCHAR(25) NOT NULL
+	EtiquetaId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	IniciativaId INT NOT NULL,
+	Nombre VARCHAR(25) NOT NULL
 )
 
 ALTER TABLE Etiqueta
-ADD CONSTRAINT FK_EtiquetaIdIniciativa FOREIGN KEY(idIniciativa) REFERENCES Iniciativa(idIniciativa)
+ADD CONSTRAINT FK_EtiquetaIniciativaId FOREIGN KEY(IniciativaId) REFERENCES Iniciativa(IniciativaId)
 
 CREATE TABLE Solicitud(
-	idSolicitud INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-	idUsuario INT NOT NULL,
-	idIniciativa INT NOT NULL,
-	idCompetencia INT NOT NULL,
-	idDisponibilidad INT NOT NULL,
-	detalleDisponibilidad VARCHAR(100),
-	mensaje VARCHAR(100) NOT NULL,
-	rol VARCHAR(50) NOT NULL,
-	fechaSolicitud DATE NOT NULL,
-	estado VARCHAR(50) NOT NULL
+	SolicitudId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	UsuarioId INT NOT NULL,
+	IniciativaId INT NOT NULL,
+	CompetenciaId INT NOT NULL,
+	DisponibilidadId INT NOT NULL,
+	DetalleDisponibilidad VARCHAR(100),
+	Mensaje VARCHAR(100) NOT NULL,
+	Rol VARCHAR(50) NOT NULL,
+	FechaSolicitud DATE NOT NULL,
+	Estado VARCHAR(50) NOT NULL
 )
 
 ALTER TABLE Solicitud
-ADD CONSTRAINT FK_SolicitudIdUsuario FOREIGN KEY(idUsuario) REFERENCES Usuario(idUsuario),
-	CONSTRAINT FK_SolicitudIdIniciativa FOREIGN KEY(idIniciativa) REFERENCES Iniciativa(idIniciativa),
-	CONSTRAINT FK_SolicitudIdCompetencia FOREIGN KEY(idCompetencia) REFERENCES Competencia(idCompetencia),
-	CONSTRAINT FK_SolicitudIdDisponibilidad FOREIGN KEY(idDisponibilidad) REFERENCES Disponibilidad(idDisponibilidad),
-	CONSTRAINT CK_SolicitudEstado CHECK(estado IN ('Pendiente', 'Aceptada', 'Rechazada', 'Cancelada'))
+ADD CONSTRAINT FK_SolicitudUsuarioId FOREIGN KEY(UsuarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT FK_SolicitudIniciativaId FOREIGN KEY(IniciativaId) REFERENCES Iniciativa(IniciativaId),
+	CONSTRAINT FK_SolicitudCompetenciaId FOREIGN KEY(CompetenciaId) REFERENCES Competencia(CompetenciaId),
+	CONSTRAINT FK_SolicitudDisponibilidadId FOREIGN KEY(DisponibilidadId) REFERENCES Disponibilidad(DisponibilidadId),
+	CONSTRAINT CK_SolicitudEstado CHECK(Estado IN ('Pendiente', 'Aceptada', 'Rechazada', 'Cancelada'))
 
 CREATE TABLE Tecnologia(
-	idTecnologia INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-	nombre VARCHAR(50) NOT NULL, 
+	TecnologiaId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	Nombre VARCHAR(50) NOT NULL
 )
 
 CREATE TABLE Proyecto(
-	idProyecto INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
-	titulo VARCHAR(50) NOT NULL,
-	objetivo VARCHAR(255) NOT NULL,
-	descripcion VARCHAR(1024) NOT NULL,
-	fechaInicio DATE NOT NULL,
-	fechaFinal DATE, 
-	fechaCreacion DATE NOT NULL,
-	estado VARCHAR(50) NOT NULL,
-	idIniciatiava INT NOT NULL,
-	idPropietario INT NOT NULL
+	ProyectoId INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	Titulo VARCHAR(50) NOT NULL,
+	Objetivo VARCHAR(255) NOT NULL,
+	Descripcion VARCHAR(1024) NOT NULL,
+	FechaInicio DATE NOT NULL,
+	FechaFinal DATE, 
+	FechaCreacion DATE NOT NULL,
+	Estado VARCHAR(50) NOT NULL,
+	IniciativaId INT NOT NULL,
+	PropietarioId INT NOT NULL
 )
 
 ALTER TABLE Proyecto
-ADD CONSTRAINT FK_ProyectoIdIniciativa FOREIGN KEY(idIniciatiava) REFERENCES Iniciativa(idIniciativa),
-	CONSTRAINT FK_ProyectoIdPropietario FOREIGN KEY(idPropietario) REFERENCES Usuario(idUsuario),
-	CONSTRAINT CK_ProyectoEstado CHECK(estado IN ('Planificación', 'En desarrollo', 'Pausado', 'Finalizado', 'Archivado'))
+ADD CONSTRAINT FK_ProyectoIniciativaId FOREIGN KEY(IniciativaId) REFERENCES Iniciativa(IniciativaId),
+	CONSTRAINT FK_ProyectoPropietarioId FOREIGN KEY(PropietarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT CK_ProyectoEstado CHECK(Estado IN ('PlanificaciÃ³n', 'En desarrollo', 'Pausado', 'Finalizado', 'Archivado'))
 
 CREATE TABLE ProyectoTecnologia(
-	idProyecto INT NOT NULL,
-	idTecnologia INT NOT NULL
+	ProyectoId INT NOT NULL,
+	TecnologiaId INT NOT NULL,
+	PRIMARY KEY (ProyectoId, TecnologiaId)
 )
 
 ALTER TABLE ProyectoTecnologia
-ADD CONSTRAINT FK_ProyectoTecnologiaIdProyecto FOREIGN KEY(idProyecto) REFERENCES Proyecto(idProyecto),
-	CONSTRAINT FK_ProyectoTecnologiaIdTecnologia FOREIGN KEY(idTecnologia) REFERENCES Tecnologia(idTecnologia)
+ADD CONSTRAINT FK_ProyectoTecnologiaProyectoId FOREIGN KEY(ProyectoId) REFERENCES Proyecto(ProyectoId),
+	CONSTRAINT FK_ProyectoTecnologiaTecnologiaId FOREIGN KEY(TecnologiaId) REFERENCES Tecnologia(TecnologiaId)
