@@ -1,4 +1,4 @@
-class Iniciativa
+public class Iniciativa
 {
     public int IniciativaId { get; set; }
     public String Titulo { get; set; } = "";
@@ -14,9 +14,9 @@ class Iniciativa
     public DateOnly FechaCreacion { get; set; }
     public DateOnly FechaUltimaModificacion { get; set; }
 
-    List<Competencia> Competencias { get; set; } = new List<Competencia>();
-    List<Usuario> Miembros { get; set; } = new List<Usuario>();
-    List<Etiqueta> Etiquetas { get; set; } = new List<Etiqueta>();
-    List<Solicitud> Solicitudes { get; set; } = new List<Solicitud>();
+    public List<Competencia> Competencias { get; set; } = new List<Competencia>();
+    public List<Usuario> Miembros { get; set; } = new List<Usuario>();
+    public List<Etiqueta> Etiquetas { get; set; } = new List<Etiqueta>();
+    public List<Solicitud> Solicitudes { get; set; } = new List<Solicitud>();
     
 }

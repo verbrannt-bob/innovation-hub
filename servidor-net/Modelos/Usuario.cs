@@ -1,4 +1,4 @@
-class Usuario
+public class Usuario
 {
     public int UsuarioId { get; set; }
     public String Email { get; set; } = "";

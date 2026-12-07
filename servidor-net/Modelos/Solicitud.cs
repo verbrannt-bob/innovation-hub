@@ -1,6 +1,4 @@
-using Azure.Core.Pipeline;
-
-class Solicitud
+public class Solicitud
 {
     public int SolicitudId { get; set; }
     public int UsuarioId { get; set; } //FK Usuario

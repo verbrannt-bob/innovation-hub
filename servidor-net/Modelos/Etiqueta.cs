@@ -1,4 +1,4 @@
-class Etiqueta
+public class Etiqueta
 {
     public int EtiquetaId { get; set; } 
     public int IniciativaId { get; set; } //FK Iniciativa

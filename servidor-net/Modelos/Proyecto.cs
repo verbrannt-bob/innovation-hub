@@ -1,6 +1,4 @@
-using System.Data;
-
-class Proyecto
+public class Proyecto
 {
     public int ProyectoId { get; set; }
     public String Titulo { get; set; } = "";
@@ -12,5 +10,5 @@ class Proyecto
     public String Estado { get; set; } = "";
     public int IniciativaId { get; set; } //FK Inicitiva
     public int PropietarioId { get; set; } //FK Usuario
-    List<Tecnologia> Tecnologias { get; set; } = new List<Tecnologia>();
+    public List<Tecnologia> Tecnologias { get; set; } = new List<Tecnologia>();
 }

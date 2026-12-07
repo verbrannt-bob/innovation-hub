@@ -1,4 +1,4 @@
-class Disponibilidad
+public class Disponibilidad
 {
     public int DisponibilidadId { get; set; }
     public String Nombre { get; set; } = "";
