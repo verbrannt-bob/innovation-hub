@@ -8,14 +8,14 @@
 --   - 'Portal Interno de Métricas' | 'Privada' | 'Borrador' | 'Carlos Solís' | 'Administrativo'
 -- ============================================================================
 SELECT 
-    i.idIniciativa,
-    i.titulo AS iniciativa,
-    i.visibilidad,
-    i.estado,
-    CONCAT(u.nombre, ' ', u.apellido1) AS propietario,
-    u.tipo AS tipoPropietario
+    i.IniciativaId,
+    i.Titulo AS iniciativa,
+    i.Visibilidad,
+    i.Estado,
+    CONCAT(u.Nombre, ' ', u.Apellido1) AS propietario,
+    u.Tipo AS tipoPropietario
 FROM Iniciativa i
-INNER JOIN Usuario u ON i.idPropietario = u.idUsuario;
+INNER JOIN Usuario u ON i.PropietarioId = u.UsuarioId;
 GO
 
 -- ============================================================================
@@ -30,12 +30,12 @@ GO
 --   - 'Portal Interno de Métricas' -> 'Gestión de Proyectos'
 -- ============================================================================
 SELECT 
-    i.titulo AS iniciativa,
-    c.nombre AS competenciaRequerida
+    i.Titulo AS iniciativa,
+    c.Nombre AS competenciaRequerida
 FROM Iniciativa i
-INNER JOIN IniciativaCompetencia ic ON i.idIniciativa = ic.idIniciativa
-INNER JOIN Competencia c ON ic.idCompetencia = c.idCompetencia
-ORDER BY i.idIniciativa, c.idCompetencia;
+INNER JOIN IniciativaCompetencia ic ON i.IniciativaId = ic.IniciativaId
+INNER JOIN Competencia c ON ic.CompetenciaId = c.CompetenciaId
+ORDER BY i.IniciativaId, c.CompetenciaId;
 GO
 
 -- ============================================================================
@@ -43,45 +43,45 @@ GO
 -- Qué hace: Cuenta cuántas solicitudes de participación ha recibido cada
 --           iniciativa registrada en la plataforma.
 -- Resultado esperado con los datos de prueba (3 filas):
---   - 'EcoRuta IoT': 1 solicitud (idSolicitud = 1)
---   - 'TutorIA Académica': 1 solicitud (idSolicitud = 2)
+--   - 'EcoRuta IoT': 1 solicitud (SolicitudId = 1)
+--   - 'TutorIA Académica': 1 solicitud (SolicitudId = 2)
 --   - 'Portal Interno de Métricas': 0 solicitudes
 -- ============================================================================
 SELECT 
-    i.idIniciativa,
-    i.titulo AS iniciativa,
-    COUNT(s.idSolicitud) AS totalSolicitudes
+    i.IniciativaId,
+    i.Titulo AS iniciativa,
+    COUNT(s.SolicitudId) AS totalSolicitudes
 FROM Iniciativa i
-LEFT JOIN Solicitud s ON i.idIniciativa = s.idIniciativa
-GROUP BY i.idIniciativa, i.titulo
-ORDER BY totalSolicitudes DESC, i.idIniciativa ASC;
+LEFT JOIN Solicitud s ON i.IniciativaId = s.IniciativaId
+GROUP BY i.IniciativaId, i.Titulo
+ORDER BY totalSolicitudes DESC, i.IniciativaId ASC;
 GO
 
 -- ============================================================================
 -- 4A. UPDATE con cláusula WHERE
--- Qué hace: Actualiza el estado de la solicitud pendiente (idSolicitud = 2)
+-- Qué hace: Actualiza el estado de la solicitud pendiente (SolicitudId = 2)
 --           hecha por Carlos Solís para 'TutorIA Académica' a 'Aceptada'.
 -- Resultado esperado con los datos de prueba:
---   - (1 row affected). El registro con idSolicitud = 2 cambia su columna
---     'estado' de 'Pendiente' a 'Aceptada'.
+--   - (1 row affected). El registro con SolicitudId = 2 cambia su columna
+--     'Estado' de 'Pendiente' a 'Aceptada'.
 -- ============================================================================
 UPDATE Solicitud
-SET estado = 'Aceptada'
-WHERE idSolicitud = 2 
-  AND estado = 'Pendiente';
+SET Estado = 'Aceptada'
+WHERE SolicitudId = 2
+  AND Estado = 'Pendiente';
 GO
 
 -- ============================================================================
 -- 4B. DELETE con cláusula WHERE
--- Qué hace: Elimina la etiqueta 'IA' (idEtiqueta = 3) asociada a la iniciativa
---           'TutorIA Académica' (idIniciativa = 2).
+-- Qué hace: Elimina la etiqueta 'IA' (EtiquetaId = 3) asociada a la iniciativa
+--           'TutorIA Académica' (IniciativaId = 2).
 -- Resultado esperado con los datos de prueba:
---   - (1 row affected). Se elimina únicamente la fila con idEtiqueta = 3 en
+--   - (1 row affected). Se elimina únicamente la fila con EtiquetaId = 3 en
 --     la tabla Etiqueta, conservando las etiquetas 1 ('IoT') y 2 ('Sostenibilidad').
 -- ============================================================================
 DELETE FROM Etiqueta
-WHERE idEtiqueta = 3 
-  AND idIniciativa = 2;
+WHERE EtiquetaId = 3
+  AND IniciativaId = 2;
 GO
 
 -- ============================================================================
@@ -90,15 +90,15 @@ GO
 --           y un valor de 'tipo' fuera del catálogo permitido.
 -- Por qué lo rechaza el motor SQL:
 --   1. Violación de restricción UNIQUE (UQ__Usuario__...): El correo
---      'rgonzalezca@ucenfotec.ac.cr' ya pertenece al usuario con idUsuario = 1.
+--      'rgonzalezca@ucenfotec.ac.cr' ya pertenece al usuario con UsuarioId = 1.
 --   2. Violación de restricción CHECK (CK_UsuarioTipo): El valor 'Externo' no
 --      está permitido; solo se aceptan ('Estudiante', 'Docente', 'Administrativo').
---   (Nota: Si se intentara insertar con idDisponibilidad = 99, también fallaría
+--  (Nota: Si se intentara insertar con DisponibilidadId = 99, también fallaría
 --   por la llave foránea FK_UsuarioIdDisponibilidad).
 -- ============================================================================
 INSERT INTO Usuario (
-    email, nombre, apellido1, apellido2, password, tipo, carrera, 
-    fechaRegistro, estado, idDisponibilidad, disponibilidadDetalles, descripcion
+    Email, Nombre, Apellido1, Apellido2, ClaveHash, Tipo, Carrera,
+    FechaRegistro, Estado, DisponibilidadId, DisponibilidadDetalles, Descripcion
 ) VALUES (
     'rgonzalezca@ucenfotec.ac.cr', 'Ana', 'Mora', 'Paz', 'hash_pass_4', 
     'Externo', 'Diseño Industrial', '2026-11-22', 'Activa', 1, 

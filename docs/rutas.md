@@ -15,46 +15,46 @@ Corresponde al método `buscar(id)` en `iniciativas.service.js`. Para reconstrui
 Dado que una iniciativa tiene múltiples arreglos independientes (competencias, miembros, etiquetas, solicitudes), la estrategia recomendada para evitar productos cartesianos en SQL Server es ejecutar la consulta principal junto con las consultas de sus colecciones hijas (o un único bloque `SELECT` múltiple / `FOR JSON PATH` en el repositorio):
 
 ```sql
-DECLARE @idIniciativa INT = 1;
+DECLARE @IniciativaId INT = 1;
 
 -- 1. Datos principales de la iniciativa
 SELECT 
-    CAST(idIniciativa AS VARCHAR(50)) AS _id,
-    titulo,
+    CAST(IniciativaId AS VARCHAR(50)) AS _id,
+    Titulo,
     'Idea' AS tipo, -- Valor por defecto/compatibilidad con el contrato actual de MongoDB
-    resumen,
-    descripcion,
-    problema,
-    beneficiados,
-    categoria,
-    cantidadIntegrantes,
-    visibilidad,
-    estado,
-    CAST(idPropietario AS VARCHAR(50)) AS propietarioId,
-    fechaCreacion,
-    fechaUltimaModificacion
+    Resumen,
+    Descripcion,
+    Problema,
+    Beneficiados,
+    Categoria,
+    CantidadIntegrantes,
+    Visibilidad,
+    Estado,
+    CAST(PropietarioId AS VARCHAR(50)) AS propietarioId,
+    FechaCreacion,
+    FechaUltimaModificacion
 FROM Iniciativa
-WHERE idIniciativa = @idIniciativa;
+WHERE IniciativaId = @IniciativaId;
 
 -- 2. Arreglo de IDs de competencias requeridas (competencias)
-SELECT CAST(idCompetencia AS VARCHAR(50)) AS idCompetencia
+SELECT CAST(CompetenciaId AS VARCHAR(50)) AS CompetenciaId
 FROM IniciativaCompetencia
-WHERE idIniciativa = @idIniciativa;
+WHERE IniciativaId = @IniciativaId;
 
 -- 3. Arreglo de IDs de miembros del equipo (miembros)
-SELECT CAST(idMiembro AS VARCHAR(50)) AS idMiembro
+SELECT CAST(MiembroId AS VARCHAR(50)) AS MiembroId
 FROM IniciativaMiembro
-WHERE idIniciativa = @idIniciativa;
+WHERE IniciativaId = @IniciativaId;
 
 -- 4. Arreglo de etiquetas (etiquetas)
-SELECT nombre
+SELECT Nombre
 FROM Etiqueta
-WHERE idIniciativa = @idIniciativa;
+WHERE IniciativaId = @IniciativaId;
 
 -- 5. Arreglo de IDs de solicitudes asociadas (solicitudesIds)
-SELECT CAST(idSolicitud AS VARCHAR(50)) AS idSolicitud
+SELECT CAST(SolicitudId AS VARCHAR(50)) AS SolicitudId
 FROM Solicitud
-WHERE idIniciativa = @idIniciativa;
+WHERE IniciativaId = @IniciativaId;
 ```
 
 ### 1.3. Respuesta JSON esperada (Ejemplo con `id = 1`: *EcoRuta IoT*)
@@ -111,44 +111,44 @@ Corresponde al método `buscar(id)` en `usuarios.service.js`. Debido a que en SQ
 ### 2.2. Consultas SQL para obtener los datos
 
 ```sql
-DECLARE @idUsuario INT = 1;
+DECLARE @UsuarioId INT = 1;
 
 -- 1. Perfil principal del usuario y su disponibilidad normalizada
 SELECT 
-    CAST(u.idUsuario AS VARCHAR(50)) AS _id,
-    u.nombre,
-    u.apellido1,
-    u.apellido2,
-    u.email,
-    u.password,
-    u.tipo,
-    u.carrera,
-    u.fechaRegistro,
-    u.estado,
+    CAST(u.UsuarioId AS VARCHAR(50)) AS _id,
+    u.Nombre,
+    u.Apellido1,
+    u.Apellido2,
+    u.Email,
+    u.ClaveHash,
+    u.Tipo,
+    u.Carrera,
+    u.FechaRegistro,
+    u.Estado,
     CASE 
-        WHEN u.disponibilidadDetalles IS NOT NULL AND u.disponibilidadDetalles <> '' 
-            THEN CONCAT(d.nombre, ' (', u.disponibilidadDetalles, ')')
-        ELSE d.nombre
+        WHEN u.DisponibilidadDetalles IS NOT NULL AND u.DisponibilidadDetalles <> '' 
+            THEN CONCAT(d.Nombre, ' (', u.DisponibilidadDetalles, ')')
+        ELSE d.Nombre
     END AS disponibilidad,
-    u.descripcion
+    u.Descripcion
 FROM Usuario u
-INNER JOIN Disponibilidad d ON u.idDisponibilidad = d.idDisponibilidad
-WHERE u.idUsuario = @idUsuario;
+INNER JOIN Disponibilidad d ON u.DisponibilidadId = d.DisponibilidadId
+WHERE u.UsuarioId = @UsuarioId;
 
 -- 2. Competencias embebidas del usuario (competencias)
 SELECT 
-    CAST(c.idCompetencia AS VARCHAR(50)) AS _id,
-    c.nombre,
-    uc.nivel
+    CAST(c.CompetenciaId AS VARCHAR(50)) AS _id,
+    c.Nombre,
+    uc.Nivel
 FROM UsuarioCompetencia uc
-INNER JOIN Competencia c ON uc.idCompetencia = c.idCompetencia
-WHERE uc.idUsuario = @idUsuario;
+INNER JOIN Competencia c ON uc.CompetenciaId = c.CompetenciaId
+WHERE uc.UsuarioId = @UsuarioId;
 
 -- 3. Intereses del usuario (intereses)
-SELECT i.nombre
+SELECT i.Nombre
 FROM UsuarioInteres ui
-INNER JOIN Interes i ON ui.idInteres = i.idInteres
-WHERE ui.idUsuario = @idUsuario;
+INNER JOIN Interes i ON ui.InteresId = i.InteresId
+WHERE ui.UsuarioId = @UsuarioId;
 ```
 
 ### 2.3. Respuesta JSON esperada (Ejemplo con `id = 1`: *Roberto González Castillo*)

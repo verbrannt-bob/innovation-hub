@@ -7,20 +7,20 @@ De acuerdo con la documentación oficial sobre carga de datos relacionados (*Loa
 * **Carga diligente (`Include` / `ThenInclude`):** Trae las entidades principales junto con las entidades navegacionales completas desde la base de datos en una o varias consultas SQL (mediante `LEFT JOIN` o `AsSplitQuery()`). Materializa instancias completas rastreadas por el `DbContext`.
   * *Cuándo conviene:* Cuando se necesita recuperar la entidad completa para modificarla posteriormente y guardar cambios (`SaveChanges()`), o cuando se requiere toda la estructura de los objetos relacionados.
 * **Proyección (`Select`):** Permite moldear la consulta directamente hacia un DTO (*Data Transfer Object*) o tipo anónimo, trayendo **únicamente las columnas exactas** que se necesitan en el `SELECT` de SQL.
-  * *Cuándo conviene:* En endpoints de solo lectura (`GET`), APIs REST que transforman datos a un contrato JSON específico, o cuando las tablas tienen columnas pesadas (como `descripcion VARCHAR(1024)`) que no se necesitan en ese momento.
+  * *Cuándo conviene:* En endpoints de solo lectura (`GET`), APIs REST que transforman datos a un contrato JSON específico, o cuando las tablas tienen columnas pesadas (como `Descripcion VARCHAR(1024)`) que no se necesitan en ese momento.
 
 ### El papel de `AsNoTracking()`
 Por defecto, EF Core rastrea (*tracking*) todas las entidades cargadas para detectar cambios en memoria. El método `.AsNoTracking()` desactiva el *Change Tracker* para esa consulta, reduciendo drásticamente el consumo de memoria y CPU. **Nota:** Las proyecciones con `Select` hacia DTOs (que no devuelven tipos de entidad) automáticamente no son rastreadas, pero usar `AsNoTracking()` es indispensable cuando se usan consultas con `Include` de solo lectura.
 
 ### Aplicación práctica: `GET /api/usuarios/{id}`
-Para reconstruir el JSON esperado por Express sin traer columnas innecesarias (como `password` o `detalles` redundantes), **conviene usar proyección con `Select`** en lugar de `Include`:
+Para reconstruir el JSON esperado por Express sin traer columnas innecesarias (como `ClaveHash` o `Detalles` redundantes), **conviene usar proyección con `Select`** en lugar de `Include`:
 
 ```csharp
 var usuarioDto = await context.Usuarios
-    .Where(u => u.IdUsuario == id)
+    .Where(u => u.UsuarioId == id)
     .Select(u => new UsuarioDetalleDto
     {
-        _id = u.IdUsuario.ToString(),
+        _id = u.UsuarioId.ToString(),
         Nombre = u.Nombre,
         Apellido1 = u.Apellido1,
         Email = u.Email,
@@ -28,7 +28,7 @@ var usuarioDto = await context.Usuarios
             (u.DisponibilidadDetalles != null ? $" ({u.DisponibilidadDetalles})" : ""),
         Competencias = u.UsuarioCompetencias.Select(uc => new CompetenciaUsuarioDto
         {
-            _id = uc.IdCompetencia.ToString(),
+            _id = uc.CompetenciaId.ToString(),
             Nombre = uc.Competencia.Nombre,
             Nivel = uc.Nivel
         }).ToList(),
@@ -52,17 +52,17 @@ Según la documentación oficial (*Many-to-many relationships*), EF Core permite
 ### Caso concreto en `DBInnovationHub`
 
 * **Sin clase intermedia (`IniciativaCompetencia` e `IniciativaMiembro`):**
-  La tabla `IniciativaCompetencia` solo posee `(idIniciativa, idCompetencia)`. En EF Core basta con configurar `HasMany().WithMany().UsingEntity("IniciativaCompetencia")`, permitiendo navegar directamente con `iniciativa.Competencias` sin crear una clase `IniciativaCompetencia.cs`.
+  La tabla `IniciativaCompetencia` solo posee `(IniciativaId, CompetenciaId)`. En EF Core basta con configurar `HasMany().WithMany().UsingEntity("IniciativaCompetencia")`, permitiendo navegar directamente con `iniciativa.Competencias` sin crear una clase `IniciativaCompetencia.cs`.
 * **Con entidad intermedia explícita (`UsuarioCompetencia`):**
-  La relación entre `Usuario` y `Competencia` contiene la columna **`nivel`** (`'Básico'`, `'Intermedio'`, `'Avanzado'`). Dado que el nivel depende tanto del usuario como de la competencia específica, **es obligatorio crear la entidad intermedia `UsuarioCompetencia`**:
+  La relación entre `Usuario` y `Competencia` contiene la columna **`Nivel`** (`'Básico'`, `'Intermedio'`, `'Avanzado'`). Dado que el nivel depende tanto del usuario como de la competencia específica, **es obligatorio crear la entidad intermedia `UsuarioCompetencia`**:
 
 ```csharp
 public class UsuarioCompetencia
 {
-    public int IdUsuario { get; set; }
+    public int UsuarioId { get; set; }
     public Usuario Usuario { get; set; }
 
-    public int IdCompetencia { get; set; }
+    public int CompetenciaId { get; set; }
     public Competencia Competencia { get; set; }
 
     // Dato propio de la relación N:M
@@ -92,9 +92,9 @@ var pagina = await context.Iniciativas
 ```
 ```sql
 -- SQL generado por EF Core para SQL Server:
-SELECT [i].[idIniciativa], [i].[titulo], [i].[resumen], ...
+SELECT [i].[IniciativaId], [i].[Titulo], [i].[Resumen], ...
 FROM [Iniciativa] AS [i]
-ORDER BY [i].[fechaCreacion] DESC
+ORDER BY [i].[FechaCreacion] DESC
 OFFSET @__p_0 ROWS FETCH NEXT @__p_1 ROWS ONLY;
 ```
 
