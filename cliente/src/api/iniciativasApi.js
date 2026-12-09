@@ -1,11 +1,24 @@
 const URL_API = import.meta.env.VITE_API_URL
 
 
-async function pedir(ruta, metodo = 'GET', datos) {
+async function pedir(ruta, metodo = 'GET', datos, requiereAuth = false) {
     const opciones = { method: metodo }
     if (datos !== undefined) {
         opciones.headers = { 'Content-Type': 'application/json' }
         opciones.body = JSON.stringify(datos)
+    }
+
+    if (requiereAuth) {
+        const usuarioGuardado = localStorage.getItem('usuario_activo')
+        const token = usuarioGuardado ? JSON.parse(usuarioGuardado)?.token : null
+        if (!token) {
+            throw new Error('Debe iniciar sesión para realizar esta acción.')
+        }
+
+        opciones.headers = {
+            ...opciones.headers,
+            Authorization: `Bearer ${token}`
+        }
     }
 
     let respuesta
@@ -39,11 +52,11 @@ export function obtenerIniciativaId(id) {
 }
 
 export function obtenerUsuarios() {
-    return pedir('/usuarios')
+    return pedir('/usuarios', 'GET', undefined, true)
 }
 
 export function obtenerUsuarioId(id) {
-    return pedir('/usuarios/' + id)
+    return pedir('/usuarios/' + id, 'GET', undefined, true)
 }
 
 export function loginApi(credenciales) {
@@ -59,11 +72,11 @@ export function obtenerCompetencias() {
 }
 
 export function agregarCompetenciaAUsuario(usuarioId, competenciaId, nombre, nivel) {
-    return pedir(`/usuarios/${usuarioId}/competencia`, 'PATCH', { competenciaId, nombre, nivel })
+    return pedir(`/usuarios/${usuarioId}/competencia`, 'PATCH', { competenciaId, nombre, nivel }, true)
 }
 
 export function crearSolicitud(datosSolicitud) {
-    return pedir('/solicitudes', 'POST', datosSolicitud)
+    return pedir('/solicitudes', 'POST', datosSolicitud, true)
 }
 
 // export function crearIniciativa(datosIniciativa) {
@@ -115,13 +128,13 @@ export function eliminarMiembroIniciativa(id, miembroId) {
 }
 
 export function obtenerSolicitudesIniciativa(iniciativaId) {
-    return pedir(`/solicitudes?iniciativaId=${encodeURIComponent(iniciativaId)}`)
+    return pedir(`/solicitudes?iniciativaId=${encodeURIComponent(iniciativaId)}`, 'GET', undefined, true)
 }
 
 export function aceptarSolicitudApi(solicitudId) {
-    return pedir(`/solicitudes/${solicitudId}/aprobar`, 'PATCH')
+    return pedir(`/solicitudes/${solicitudId}/aprobar`, 'PATCH', undefined, true)
 }
 
 export function rechazarSolicitudApi(solicitudId) {
-    return pedir(`/solicitudes/${solicitudId}/rechazar`, 'PATCH')
+    return pedir(`/solicitudes/${solicitudId}/rechazar`, 'PATCH', undefined, true)
 }
