@@ -1,21 +1,22 @@
 using System.Text.Json.Serialization;
+using servidor_net.Modelos;
 
 namespace servidor_net.Dtos;
 
 //Salida
-public record IniciativaDto (
+public record IniciativaDto(
         [property: JsonPropertyName("_id")] string IniciativaId,
         String Titulo,
         String Resumen,
-        String Descropcion,
-        String Problema, 
-        String Beneficios,
-        String Categoria, 
+        String Descripcion,
+        String Problema,
+        String Beneficiados,
+        String Categoria,
         int CantidadIntegrantes,
-        String Visibilidad, 
+        String Visibilidad,
         String Estado,
-        int PropietarioId,
-        DateOnly FechaCrecion,
+        String PropietarioId,
+        DateOnly FechaCreacion,
         DateOnly FechaUltimaModificacion,
         List<Competencia> Competencias,
         List<Usuario> Miembros,
@@ -24,7 +25,21 @@ public record IniciativaDto (
 
 
 //Entrada
-public record CrearIniciativaDto(string? Titulo, string? Resumen, string? Descripcion, string? Problema, string? Beneficiados, string? Categoria, int? CantidadIntegrantes, string? Visibilidad, string? Estado, int? PropietarioId);
+public record CrearIniciativaDto(
+    string? Titulo,
+    string? Resumen,
+    string? Descripcion,
+    string? Problema,
+    string? Beneficiados,
+    string? Categoria,
+    int? CantidadIntegrantes,
+    string? Visibilidad,
+    string? Estado,
+    string? PropietarioId,
+    List<string>? Competencias,
+    List<string>? Etiquetas,
+    List<string>? Miembros
+);
 
 //PATCH /api/iniciativas/:id/nuevoMiembro
 public record AgregarMiembro(int? MiembroId);
