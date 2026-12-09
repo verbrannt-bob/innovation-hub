@@ -137,7 +137,7 @@ public class SolicitudServicio
             return errores;
         }
 
-        if (iniciativa.Estado != "Activa")
+        if (iniciativa.Estado != "En formación de equipo" && iniciativa.Estado != "Activa")
         {
             errores["IniciativaId"] = "No se pueden enviar solicitudes a una iniciativa inactiva.";
         }

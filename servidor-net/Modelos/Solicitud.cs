@@ -10,6 +10,6 @@ public class Solicitud
     public String Mensaje { get; set; } = "";
     public String Rol { get; set; } = "";
     public DateOnly FechaSolicitud { get; set; }
-    public String Estado = "";
+    public String Estado { get; set; } = "";
     
 }

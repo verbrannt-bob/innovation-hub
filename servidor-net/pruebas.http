@@ -1,0 +1,184 @@
+@api = http://localhost:3000/api
+
+# Variables dinámicas capturadas de las respuestas
+@token = {{login.response.body.$.token}}
+@nuevoUsuarioId = {{registro.response.body.$.id}}
+@nuevaIniciativaId = {{crearIniciativa.response.body.$._id}}
+@nuevaSolicitudId = {{crearSolicitud.response.body.$._id}}
+
+
+### ============================================================================
+### 1. USUARIOS Y AUTENTICACIÓN (/api/usuarios)
+### ============================================================================
+
+# @name registro
+POST {{api}}/usuarios/registro
+Content-Type: application/json
+
+{
+  "email": "mrodriguez@ucenfotec.ac.cr",
+  "nombre": "Mateo",
+  "apellido1": "Rodríguez",
+  "apellido2": "Alvarado",
+  "password": "Password123!",
+  "confirmarPassword": "Password123!",
+  "tipo": "Estudiante",
+  "carrera": "Ingeniería en Software",
+  "disponibilidadId": 5,
+  "disponibilidadDetalles": "Lunes y miércoles después de las 5:00 PM",
+  "descripcion": "Desarrollador full-stack interesado en proyectos de innovación educativa.",
+  "aceptaTerminos": true,
+  "intereses": [
+    { "nombre": "Inteligencia Artificial" },
+    { "nombre": "Educación Digital" }
+  ]
+}
+
+###
+
+# @name login
+POST {{api}}/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "mrodriguez@ucenfotec.ac.cr",
+  "password": "Password123!"
+}
+
+###
+
+# Agregar una competencia a un usuario (requiere JWT)
+POST {{api}}/usuarios/1/competencias
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "competenciaId": 4,
+  "nivel": "Básico"
+}
+
+
+### ============================================================================
+### 2. INICIATIVAS (/iniciativas)
+### ============================================================================
+
+# Listar todas las iniciativas
+GET {{api}}/iniciativas
+Accept: application/json
+
+###
+
+# Obtener una iniciativa por ID
+GET {{api}}/iniciativas/1
+Accept: application/json
+
+###
+
+# @name crearIniciativa
+POST {{api}}/iniciativas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "titulo": "Campus Conectado Cenfotec",
+  "resumen": "Red colaborativa para conectar estudiantes de distintas carreras en proyectos reales.",
+  "descripcion": "Plataforma web que facilita la formación de equipos multidisciplinarios dentro de la universidad para resolver retos tecnológicos y sociales.",
+  "problema": "Falta de visibilidad entre estudiantes de diferentes áreas para formar equipos de trabajo.",
+  "beneficiados": "Estudiantes, docentes y administrativos de UCenfotec.",
+  "categoria": "Tecnología",
+  "cantidadIntegrantes": 4,
+  "visibilidad": "Pública",
+  "estado": "En formación de equipo",
+  "propietarioId": "1",
+  "competencias": ["1", "2", "4"],
+  "etiquetas": ["Innovación", "Comunidad", "Web"]
+}
+
+###
+
+# Agregar un miembro directamente a una iniciativa
+PATCH {{api}}/iniciativas/1/nuevoMiembro
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "miembroId": 5
+}
+
+###
+
+# Eliminar un miembro de una iniciativa
+DELETE {{api}}/iniciativas/1/miembros/5
+Authorization: Bearer {{token}}
+
+###
+
+# Eliminar una iniciativa creada en pruebas
+DELETE {{api}}/iniciativas/{{nuevaIniciativaId}}
+Authorization: Bearer {{token}}
+
+
+### ============================================================================
+### 3. SOLICITUDES (/solicitudes) - Todas requieren JWT
+### ============================================================================
+
+# Listar todas las solicitudes
+GET {{api}}/solicitudes
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Listar solicitudes filtradas por iniciativaId
+GET {{api}}/solicitudes?iniciativaId=1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Listar solicitudes filtradas por usuarioId
+GET {{api}}/solicitudes?usuarioId=1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Obtener una solicitud por ID
+GET {{api}}/solicitudes/1
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# @name crearSolicitud
+POST {{api}}/solicitudes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "usuarioId": 5,
+  "iniciativaId": 1,
+  "competenciaId": 8,
+  "disponibilidadId": 1,
+  "detalleDisponibilidad": null,
+  "mensaje": "Me gustaría aportar con análisis de datos y métricas de impacto ambiental para EcoRuta.",
+  "rol": "Analista de Datos"
+}
+
+###
+
+# Aprobar una solicitud (cambia Estado a 'Aceptada' y agrega al usuario a IniciativaMiembro)
+PATCH {{api}}/solicitudes/{{nuevaSolicitudId}}/aprobar
+Authorization: Bearer {{token}}
+
+###
+
+# Rechazar una solicitud (cambia Estado a 'Rechazada')
+PATCH {{api}}/solicitudes/2/rechazar
+Authorization: Bearer {{token}}
+
+###
+
+# Cancelar una solicitud (cambia Estado a 'Cancelada')
+PATCH {{api}}/solicitudes/3/cancelar
+Authorization: Bearer {{token}}

@@ -101,3 +101,5 @@ D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\obj\Debug\net10.0\staticwebasset
 D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\obj\Debug\net10.0\staticwebassets.development.json
 D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\obj\Debug\net10.0\staticwebassets.build.endpoints.json
 D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\obj\Debug\net10.0\swae.build.ex.cache
+D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+D:\Cenfotec\SOFT-12\innovation-hub\servidor-net\bin\Debug\net10.0\Microsoft.Bcl.Cryptography.dll

@@ -91,9 +91,22 @@ public class AuthServicio
         {
             errores.Add("Debe seleccionar una disponibilidad válida.");
         }
-        else if (!await contexto.Disponibilidades.AnyAsync(d => d.DisponibilidadId == datos.DisponibilidadId.Value))
+        else
         {
-            errores.Add("La disponibilidad seleccionada no existe.");
+            var disponibilidad = await contexto.Disponibilidades
+                .FirstOrDefaultAsync(d => d.DisponibilidadId == datos.DisponibilidadId.Value);
+
+            if (disponibilidad == null)
+            {
+                errores.Add("La disponibilidad seleccionada no existe.");
+            }
+            else if (disponibilidad.Nombre.Equals("Otro", StringComparison.OrdinalIgnoreCase))
+            {
+                if (string.IsNullOrWhiteSpace(datos.DisponibilidadDetalles))
+                    errores.Add("Debe especificar los detalles de disponibilidad cuando selecciona 'Otro'.");
+                else if (datos.DisponibilidadDetalles.Trim().Length > 100)
+                    errores.Add("Los detalles de disponibilidad no pueden exceder los 100 caracteres.");
+            }
         }
 
         // Validación de Intereses (Interes.Nombre VARCHAR(100) NOT NULL)
@@ -110,6 +123,10 @@ public class AuthServicio
 
     public async Task<Usuario?> RegistrarUsuarioAsync(CrearUsuarioDto datos)
     {
+
+        var disponibilidadSeleccionada = await contexto.Disponibilidades.FirstOrDefaultAsync(d => d.DisponibilidadId == datos.DisponibilidadId);
+        bool esOtro = disponibilidadSeleccionada != null && disponibilidadSeleccionada.Nombre.Equals("Otro", StringComparison.OrdinalIgnoreCase);
+        
         var usuario = new Usuario
         {
             Email = datos.Email!.Trim().ToLower(),
@@ -119,9 +136,9 @@ public class AuthServicio
             Tipo = datos.Tipo!,
             Carrera = datos.Carrera!.Trim(),
             FechaRegistro = DateOnly.FromDateTime(DateTime.UtcNow),
-            Estado = "Activa", // Debe coincidir con CK_UsuarioEstado ('Activa', 'Inactiva')
-            DisponibilidadId = datos.DisponibilidadId ?? 1,
-            DisponibilidadDetalles = datos.DisponibilidadDetalles?.Trim(),
+            Estado = "Activa",
+            DisponibilidadId = datos.DisponibilidadId!.Value,
+            DisponibilidadDetalles = esOtro ? datos.DisponibilidadDetalles!.Trim() : null,
             Descripcion = datos.Descripcion?.Trim() ?? string.Empty
         };
 
@@ -193,7 +210,7 @@ public class AuthServicio
         string password = configuracion["Jwt:Password"]!;
         SymmetricSecurityKey llave = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(password));
 
-         SecurityTokenDescriptor descripcion = new SecurityTokenDescriptor
+        SecurityTokenDescriptor descripcion = new SecurityTokenDescriptor
         {
             Subject = new ClaimsIdentity(new List<Claim>
             {
