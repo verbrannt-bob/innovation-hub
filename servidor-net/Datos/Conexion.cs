@@ -1,7 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+namespace servidor_net.Datos;
  
-static class Conexion
+public static class Conexion
 {
     public static InnovationHubContext CrearContext()
     {

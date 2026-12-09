@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Proyecto
 {
     public int ProyectoId { get; set; }

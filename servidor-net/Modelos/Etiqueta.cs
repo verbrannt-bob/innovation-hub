@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Etiqueta
 {
     public int EtiquetaId { get; set; } 

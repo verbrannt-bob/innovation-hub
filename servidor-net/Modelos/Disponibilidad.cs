@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Disponibilidad
 {
     public int DisponibilidadId { get; set; }

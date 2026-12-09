@@ -1,6 +1,8 @@
+using servidor_net.Modelos;
 using Microsoft.EntityFrameworkCore;
+namespace servidor_net.Datos;
 
-class InnovationHubContext : DbContext
+public class InnovationHubContext : DbContext
 {
     public InnovationHubContext(DbContextOptions<InnovationHubContext> opciones) : base(opciones)
     {

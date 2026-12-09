@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Usuario
 {
     public int UsuarioId { get; set; }
@@ -5,7 +6,7 @@ public class Usuario
     public String Nombre { get; set; } = "";
     public String Apellido1 { get; set; } = "";
     public String? Apellido2 { get; set; }
-    public String Password { get; set; } = "";
+    public String ClaveHash { get; set; } = "";
     public String Tipo { get; set; } = "";
     public String Carrera { get; set; } = "";
     public DateOnly FechaRegistro { get; set; }

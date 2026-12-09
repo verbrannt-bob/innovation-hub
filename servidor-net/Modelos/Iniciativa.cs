@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Iniciativa
 {
     public int IniciativaId { get; set; }

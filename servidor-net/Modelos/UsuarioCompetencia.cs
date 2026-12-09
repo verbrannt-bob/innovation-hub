@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class UsuarioCompetencia
 {
     public int UsuarioId { get; set; }

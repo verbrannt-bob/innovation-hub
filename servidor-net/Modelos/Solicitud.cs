@@ -1,3 +1,4 @@
+namespace servidor_net.Modelos;
 public class Solicitud
 {
     public int SolicitudId { get; set; }
