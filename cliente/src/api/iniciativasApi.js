@@ -1,5 +1,47 @@
 const URL_API = import.meta.env.VITE_API_URL
 
+function esObjeto(valor) {
+    return valor !== null && typeof valor === 'object' && !Array.isArray(valor)
+}
+
+function obtenerDetallesError(cuerpo) {
+    if (!esObjeto(cuerpo)) return undefined
+
+    if (esObjeto(cuerpo.error) && esObjeto(cuerpo.error.detalles)) {
+        return cuerpo.error.detalles
+    }
+    if (esObjeto(cuerpo.detalles)) {
+        return cuerpo.detalles
+    }
+
+    const camposReservados = new Set(['error', 'mensaje', 'message', 'title', 'status', 'codigo', 'code'])
+    const detalles = Object.fromEntries(
+        Object.entries(cuerpo).filter(([campo]) => !camposReservados.has(campo))
+    )
+    return Object.keys(detalles).length > 0 ? detalles : undefined
+}
+
+function crearErrorApi(cuerpo, respuesta, texto) {
+    const errorApi = esObjeto(cuerpo?.error) ? cuerpo.error : cuerpo
+    const detalles = obtenerDetallesError(cuerpo)
+    const mensajeDetalles = detalles
+        ? Object.values(detalles)
+            .flatMap(valor => Array.isArray(valor) ? valor : [valor])
+            .filter(valor => typeof valor === 'string')
+            .join(' ')
+        : ''
+    const mensaje = errorApi?.mensaje
+        || errorApi?.message
+        || cuerpo?.mensaje
+        || cuerpo?.message
+        || cuerpo?.title
+        || mensajeDetalles
+        || texto
+        || `La solicitud falló (HTTP ${respuesta.status}).`
+    const error = new Error(mensaje)
+    if (detalles) error.detalles = detalles
+    return error
+}
 
 async function pedir(ruta, metodo = 'GET', datos, requiereAuth = false) {
     const opciones = { method: metodo }
@@ -33,11 +75,21 @@ async function pedir(ruta, metodo = 'GET', datos, requiereAuth = false) {
     }
 
 
-    const cuerpo = await respuesta.json()
+    const texto = await respuesta.text()
+    let cuerpo = null
+    if (texto) {
+        try {
+            cuerpo = JSON.parse(texto)
+        } catch {
+            if (!respuesta.ok) {
+                throw crearErrorApi(null, respuesta, texto)
+            }
+            throw new Error('El API devolvió una respuesta que no es JSON válida.')
+        }
+    }
+
     if (!respuesta.ok) {
-        const error = new Error(cuerpo.error.mensaje)
-        error.detalles = cuerpo.error.detalles
-        throw error
+        throw crearErrorApi(cuerpo, respuesta, texto)
     }
     return cuerpo
 }
