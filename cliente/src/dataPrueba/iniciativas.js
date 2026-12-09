@@ -23,6 +23,6 @@ export const DISPONIBILIDADES = [
     'Fines de semana'
 ]
 
-export const VISIBILIDADES = ['Publica', 'Institucional', 'Restringida', 'Privada']
+export const VISIBILIDADES = ['Pública', 'Institucional', 'Restringida', 'Privada']
 
 export const ESTADOS = ['Planificación', 'En desarrollo', 'Pausado', 'Finalizado', 'Archivado']

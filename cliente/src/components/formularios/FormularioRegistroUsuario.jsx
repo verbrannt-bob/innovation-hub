@@ -2,6 +2,13 @@ import { useState } from 'react'
 import FormularioBase from './FormularioBase'
 
 const TIPOS_MIEMBRO = ['Estudiante', 'Docente', 'Administrativo']
+const DISPONIBILIDADES = [
+    { id: 1, nombre: 'Parcial' },
+    { id: 2, nombre: 'Medio Tiempo' },
+    { id: 3, nombre: 'Tiempo Completo' },
+    { id: 4, nombre: 'Otro' }
+]
+const DISPONIBILIDAD_OTRA_ID = 4
 
 function FormularioRegistroUsuario({ onRegistroExitoso }) {
     const [formData, setFormData] = useState({
@@ -13,6 +20,8 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
         confirmarPassword: '',
         tipo: TIPOS_MIEMBRO[0],
         carrera: '',
+        disponibilidadId: '',
+        disponibilidadDetalles: '',
         aceptaTerminos: false
     })
 
@@ -62,12 +71,32 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
             return
         }
 
+        if (!formData.disponibilidadId) {
+            setError('Debe seleccionar una disponibilidad.')
+            return
+        }
+
+        if (Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID) {
+            if (!formData.disponibilidadDetalles.trim()) {
+                setError('Escriba los detalles de su disponibilidad.')
+                return
+            }
+            if (formData.disponibilidadDetalles.trim().length > 100) {
+                setError('Los detalles de disponibilidad no pueden exceder los 100 caracteres.')
+                return
+            }
+        }
+
         setCargando(true)
 
         try {
             if (onRegistroExitoso) {
                 await onRegistroExitoso({
                     ...formData,
+                    disponibilidadId: Number(formData.disponibilidadId),
+                    disponibilidadDetalles: Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID
+                        ? formData.disponibilidadDetalles.trim()
+                        : null,
                     intereses
                 })
             }
@@ -211,6 +240,55 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                         required
                     />
                 </div>
+            </div>
+
+            <div className="row g-3 mb-3">
+                <div className="col-12 col-md-6">
+                    <label htmlFor="disponibilidadId" className="form-label fw-semibold mb-1">
+                        Disponibilidad <span className="text-danger">*</span>
+                    </label>
+                    <select
+                        id="disponibilidadId"
+                        name="disponibilidadId"
+                        className="form-select form-select-sm"
+                        value={formData.disponibilidadId}
+                        onChange={(e) => {
+                            const disponibilidadId = e.target.value
+                            setFormData(prev => ({
+                                ...prev,
+                                disponibilidadId,
+                                disponibilidadDetalles: disponibilidadId === String(DISPONIBILIDAD_OTRA_ID)
+                                    ? prev.disponibilidadDetalles
+                                    : ''
+                            }))
+                        }}
+                        required
+                    >
+                        <option value="">Seleccione una disponibilidad</option>
+                        {DISPONIBILIDADES.map(disponibilidad => (
+                            <option key={disponibilidad.id} value={disponibilidad.id}>
+                                {disponibilidad.nombre}
+                            </option>
+                        ))}
+                    </select>
+                </div>
+                {Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID && (
+                    <div className="col-12 col-md-6">
+                        <label htmlFor="disponibilidadDetalles" className="form-label fw-semibold mb-1">
+                            Detalles de disponibilidad <span className="text-danger">*</span>
+                        </label>
+                        <textarea
+                            id="disponibilidadDetalles"
+                            name="disponibilidadDetalles"
+                            className="form-control form-control-sm"
+                            value={formData.disponibilidadDetalles}
+                            onChange={handleChange}
+                            maxLength={100}
+                            rows={2}
+                            required
+                        />
+                    </div>
+                )}
             </div>
 
             <div className="mb-3">
