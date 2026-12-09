@@ -1,12 +1,17 @@
 namespace servidor_net.Constantes;
 
-public static class ConstantesSolicitudes
+public static class ConstantesSolicitud
 {
-    public static readonly HashSet<string> EstadosValidos = new(StringComparer.Ordinal)
+    public const string Pendiente = "Pendiente";
+    public const string Aceptada = "Aceptada";
+    public const string Rechazada = "Rechazada";
+    public const string Cancelada = "Cancelada";
+
+    public static readonly string[] EstadosValidos =
     {
-        "Pendiente",
-        "Aceptada",
-        "Rechazada",
-        "Cancelada"
+        Pendiente,
+        Aceptada,
+        Rechazada,
+        Cancelada
     };
 }
