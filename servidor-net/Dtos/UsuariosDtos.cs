@@ -3,20 +3,26 @@ using servidor_net.Modelos;
 namespace servidor_net.Dtos;
 
 //Salida
+public record CompetenciaUsuarioDto(
+    int CompetenciaId,
+    string Nombre,
+    string Nivel
+);
+
 public record UsuarioDto(
     [property: JsonPropertyName("_id")] string UsuarioId,
-    String Email,
-    String Nombre,
-    String Apellido1,
-    String Apellido2,
-    String Tipo,
-    String Carrera,
+    string Email,
+    string Nombre,
+    string Apellido1,
+    string Apellido2,
+    string Tipo,
+    string Carrera,
     DateOnly FechaRegistro,
-    String Estado,
+    string Estado,
     int DisponibilidadId,
-    String DisponibilidadDetalles,
-    String Descripcion,
-    List<Competencia> Competencias,
+    string DisponibilidadDetalles,
+    string Descripcion,
+    List<CompetenciaUsuarioDto> Competencias,
     List<Interes> Intereses
 );
 

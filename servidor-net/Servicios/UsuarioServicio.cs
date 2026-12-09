@@ -15,6 +15,36 @@ public class UsuarioServicio
         this.contexto = contexto;
     }
 
+    public async Task<UsuarioDto?> ObtenerUsuarioAsync(int id)
+    {
+        return await contexto.Usuarios
+            .Where(u => u.UsuarioId == id)
+            .Select(u => new UsuarioDto(
+                u.UsuarioId.ToString(),
+                u.Email,
+                u.Nombre,
+                u.Apellido1,
+                u.Apellido2 ?? string.Empty,
+                u.Tipo,
+                u.Carrera,
+                u.FechaRegistro,
+                u.Estado,
+                u.DisponibilidadId,
+                u.DisponibilidadDetalles ?? string.Empty,
+                u.Descripcion,
+                contexto.UsuarioCompetencias
+                    .Where(uc => uc.UsuarioId == u.UsuarioId)
+                    .Select(uc => new CompetenciaUsuarioDto(
+                        uc.CompetenciaId,
+                        uc.Nivel,
+                        contexto.Competencias.Where(c => c.CompetenciaId == uc.CompetenciaId).Select(c => c.Nombre).FirstOrDefault() ?? string.Empty
+                    ))
+                    .ToList(),
+                u.Intereses.ToList()
+            ))
+            .FirstOrDefaultAsync();
+    }
+
     public async Task<bool> ExisteUsuarioAsync(int id)
     {
         return await contexto.Usuarios.AnyAsync(u => u.UsuarioId == id);
