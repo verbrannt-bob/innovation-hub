@@ -2,7 +2,7 @@
 // { "error": { "codigo": "…", "mensaje": "…", "detalles": { "campo": "mensaje" } } }
 using System.Text.Json.Serialization;
  
-namespace MaratonApi.Dtos;
+namespace MaratonApi.Errores;
  
 public record DetalleError(
     string Codigo,

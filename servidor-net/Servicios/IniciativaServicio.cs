@@ -134,16 +134,34 @@ public class IniciativaServicio
 
         // 5. Validación de Competencias (FK hacia Competencia)
         // 5. Validación de Competencias (solo si se enviaron)
+        // Replace lines 133-144 in IniciativaServicio.cs:
         if (dto.Competencias != null && dto.Competencias.Count > 0)
         {
-            var idsUnicos = dto.Competencias.Distinct().ToList();
+            var idsUnicos = new HashSet<int>();
+            bool formatoValido = true;
 
-            int existentes = await contexto.Competencias
-                .CountAsync(c => idsUnicos.Contains(c.CompetenciaId.ToString()));
-
-            if (existentes != idsUnicos.Count)
+            foreach (var idStr in dto.Competencias)
             {
-                errores["Competencias"] = "Una o más competencias seleccionadas no existen.";
+                if (int.TryParse(idStr, out int id) && id > 0)
+                    idsUnicos.Add(id);
+                else
+                {
+                    formatoValido = false;
+                    break;
+                }
+            }
+
+            if (!formatoValido)
+            {
+                errores["Competencias"] = "Uno o más IDs de competencias tienen formato inválido.";
+            }
+            else
+            {
+                int existentes = await contexto.Competencias
+                    .CountAsync(c => idsUnicos.Contains(c.CompetenciaId));
+
+                if (existentes != idsUnicos.Count)
+                    errores["Competencias"] = "Una o más competencias seleccionadas no existen.";
             }
         }
 

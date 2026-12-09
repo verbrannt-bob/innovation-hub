@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "FzjDYC6kpK0=",
+  "dgSpecHash": "vct18EMZZM8=",
   "success": true,
   "projectFilePath": "D:\\Cenfotec\\SOFT-12\\innovation-hub\\servidor-net\\servidor-net.csproj",
   "expectedPackageFiles": [
@@ -16,8 +16,6 @@
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\10.0.16\\microsoft.entityframeworkcore.analyzers.10.0.16.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\10.0.16\\microsoft.entityframeworkcore.relational.10.0.16.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\10.0.16\\microsoft.entityframeworkcore.sqlserver.10.0.16.nupkg.sha512",
-    "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.16\\microsoft.extensions.caching.abstractions.10.0.16.nupkg.sha512",
-    "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.extensions.caching.memory\\10.0.16\\microsoft.extensions.caching.memory.10.0.16.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.extensions.configuration\\11.0.1\\microsoft.extensions.configuration.11.0.1.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\11.0.1\\microsoft.extensions.configuration.abstractions.11.0.1.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\microsoft.extensions.configuration.binder\\11.0.1\\microsoft.extensions.configuration.binder.11.0.1.nupkg.sha512",
@@ -52,7 +50,6 @@
     "C:\\Users\\Roberto\\.nuget\\packages\\system.componentmodel.annotations\\5.0.0\\system.componentmodel.annotations.5.0.0.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\system.configuration.configurationmanager\\9.0.21\\system.configuration.configurationmanager.9.0.21.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.1\\system.diagnostics.diagnosticsource.11.0.1.nupkg.sha512",
-    "C:\\Users\\Roberto\\.nuget\\packages\\system.diagnostics.eventlog\\9.0.21\\system.diagnostics.eventlog.9.0.21.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\system.identitymodel.tokens.jwt\\7.7.1\\system.identitymodel.tokens.jwt.7.7.1.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\system.io.pipelines\\11.0.0\\system.io.pipelines.11.0.0.nupkg.sha512",
     "C:\\Users\\Roberto\\.nuget\\packages\\system.memory.data\\8.0.1\\system.memory.data.8.0.1.nupkg.sha512",
