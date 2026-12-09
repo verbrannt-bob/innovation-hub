@@ -53,10 +53,10 @@ function VerSolicitudes() {
         cargar()
     }, [id, usuarioSesion, navigate])
 
-    const handleAceptar = async (solicitudId, usuarioId) => {
+    const handleAceptar = async (solicitudId) => {
         setProcesandoId(solicitudId)
         try {
-            await aceptarSolicitudApi(id, solicitudId, usuarioId)
+            await aceptarSolicitudApi(solicitudId)
             setSolicitudes(prev => prev.filter(s => s._id !== solicitudId))
         } catch (err) {
             alert(err.message || "Error al aceptar la solicitud.")
@@ -68,7 +68,7 @@ function VerSolicitudes() {
     const handleRechazar = async (solicitudId) => {
         setProcesandoId(solicitudId)
         try {
-            await rechazarSolicitudApi(id, solicitudId)
+            await rechazarSolicitudApi(solicitudId)
             setSolicitudes(prev => prev.filter(s => s._id !== solicitudId))
         } catch (err) {
             alert(err.message || "Error al rechazar la solicitud.")

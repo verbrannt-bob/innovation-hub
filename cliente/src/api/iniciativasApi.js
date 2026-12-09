@@ -115,13 +115,13 @@ export function eliminarMiembroIniciativa(id, miembroId) {
 }
 
 export function obtenerSolicitudesIniciativa(iniciativaId) {
-    return pedir(`/iniciativas/${iniciativaId}/solicitudes`, 'GET')
+    return pedir(`/solicitudes?iniciativaId=${encodeURIComponent(iniciativaId)}`)
 }
 
-export function aceptarSolicitudApi(iniciativaId, solicitudId, usuarioId) {
-    return pedir(`/iniciativas/${iniciativaId}/solicitudes/${solicitudId}/aceptar`, 'POST', { usuarioId })
+export function aceptarSolicitudApi(solicitudId) {
+    return pedir(`/solicitudes/${solicitudId}/aprobar`, 'PATCH')
 }
 
-export function rechazarSolicitudApi(iniciativaId, solicitudId) {
-    return pedir(`/iniciativas/${iniciativaId}/solicitudes/${solicitudId}/rechazar`, 'DELETE')
+export function rechazarSolicitudApi(solicitudId) {
+    return pedir(`/solicitudes/${solicitudId}/rechazar`, 'PATCH')
 }

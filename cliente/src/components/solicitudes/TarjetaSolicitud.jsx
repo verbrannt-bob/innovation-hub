@@ -33,7 +33,7 @@ function TarjetaSolicitud({ solicitud, onAceptar, onRechazar, procesando }) {
                     </button>
                     <button
                         className="btn btn-sm btn-success d-flex align-items-center gap-1"
-                        onClick={() => onAceptar(solicitud._id, solicitante._id)}
+                        onClick={() => onAceptar(solicitud._id)}
                         disabled={procesando}
                     >
                         <FontAwesomeIcon icon={faCheck} />

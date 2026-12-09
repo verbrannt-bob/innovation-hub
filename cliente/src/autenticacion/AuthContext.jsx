@@ -6,6 +6,7 @@ const AuthContext = createContext(null)
 export function AuthProvider({ children }) {
     const [usuario, setUsuario] = useState(null)
     const [cargando, setCargando] = useState(true)
+    const token = usuario?.token ?? null
 
     useEffect(() => {
         // Cargar sesión persistente al iniciar la app
@@ -29,7 +30,7 @@ export function AuthProvider({ children }) {
     }
 
     return (
-        <AuthContext.Provider value={{ usuario, login, logout, cargando }}>
+        <AuthContext.Provider value={{ usuario, token, login, logout, cargando }}>
             {!cargando && children}
         </AuthContext.Provider>
     )
