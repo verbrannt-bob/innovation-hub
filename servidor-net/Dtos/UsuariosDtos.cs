@@ -26,6 +26,8 @@ public record UsuarioDto(
     List<Interes> Intereses
 );
 
+public record TotalUsuariosDto(int TotalUsuarios);
+
 public record CrearUsuarioDto(
     String Email,
     String? Nombre,

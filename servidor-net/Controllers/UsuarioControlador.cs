@@ -27,6 +27,14 @@ public class UsuariosController : ControllerBase
         return Ok(await usuarioServicio.ListarUsuariosAsync());
     }
 
+    // GET api/usuarios/total
+    [HttpGet("total")]
+    [AllowAnonymous]
+    public async Task<ActionResult<TotalUsuariosDto>> ObtenerTotal()
+    {
+        return Ok(new TotalUsuariosDto(await usuarioServicio.ContarUsuariosAsync()));
+    }
+
     // GET api/usuarios/{id}
     [HttpGet("{id}")]
     public async Task<ActionResult<UsuarioDto>> Obtener(string id)

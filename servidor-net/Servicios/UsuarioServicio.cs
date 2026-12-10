@@ -15,6 +15,11 @@ public class UsuarioServicio
         this.contexto = contexto;
     }
 
+    public Task<int> ContarUsuariosAsync()
+    {
+        return contexto.Usuarios.CountAsync();
+    }
+
     public async Task<List<UsuarioDto>> ListarUsuariosAsync()
     {
         return await contexto.Usuarios

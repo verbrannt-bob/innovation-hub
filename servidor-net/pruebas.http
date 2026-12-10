@@ -28,7 +28,7 @@ Accept: application/json
 ###
 
 # @name registro
-POST {{api}}/usuarios/registro
+POST {{api}}/usuarios
 Content-Type: application/json
 
 {
@@ -73,6 +73,12 @@ Accept: application/json
 # Obtener un usuario por ID (requiere JWT)
 GET {{api}}/usuarios/{{nuevoUsuarioId}}
 Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Obtener la cantidad total de usuarios (anónimo)
+GET {{api}}/usuarios/total
 Accept: application/json
 
 ###
