@@ -15,6 +15,39 @@ public class UsuarioServicio
         this.contexto = contexto;
     }
 
+    public async Task<List<UsuarioDto>> ListarUsuariosAsync()
+    {
+        return await contexto.Usuarios
+            .OrderBy(u => u.Nombre)
+            .Select(u => new UsuarioDto(
+                u.UsuarioId.ToString(),
+                u.Email,
+                u.Nombre,
+                u.Apellido1,
+                u.Apellido2 ?? string.Empty,
+                u.Tipo,
+                u.Carrera,
+                u.FechaRegistro,
+                u.Estado,
+                u.DisponibilidadId,
+                u.DisponibilidadDetalles ?? string.Empty,
+                u.Descripcion,
+                contexto.UsuarioCompetencias
+                    .Where(uc => uc.UsuarioId == u.UsuarioId)
+                    .Select(uc => new CompetenciaUsuarioDto(
+                        uc.CompetenciaId,
+                        contexto.Competencias
+                            .Where(c => c.CompetenciaId == uc.CompetenciaId)
+                            .Select(c => c.Nombre)
+                            .FirstOrDefault() ?? string.Empty,
+                        uc.Nivel
+                    ))
+                    .ToList(),
+                u.Intereses.ToList()
+            ))
+            .ToListAsync();
+    }
+
     public async Task<UsuarioDto?> ObtenerUsuarioAsync(int id)
     {
         return await contexto.Usuarios
@@ -36,8 +69,11 @@ public class UsuarioServicio
                     .Where(uc => uc.UsuarioId == u.UsuarioId)
                     .Select(uc => new CompetenciaUsuarioDto(
                         uc.CompetenciaId,
-                        uc.Nivel,
-                        contexto.Competencias.Where(c => c.CompetenciaId == uc.CompetenciaId).Select(c => c.Nombre).FirstOrDefault() ?? string.Empty
+                        contexto.Competencias
+                            .Where(c => c.CompetenciaId == uc.CompetenciaId)
+                            .Select(c => c.Nombre)
+                            .FirstOrDefault() ?? string.Empty,
+                        uc.Nivel
                     ))
                     .ToList(),
                 u.Intereses.ToList()

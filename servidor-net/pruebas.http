@@ -63,6 +63,20 @@ Content-Type: application/json
 
 ###
 
+# Listar usuarios (requiere JWT)
+GET {{api}}/usuarios
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+# Obtener un usuario por ID (requiere JWT)
+GET {{api}}/usuarios/{{nuevoUsuarioId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
 # Agregar una competencia a un usuario (requiere JWT)
 POST {{api}}/usuarios/1/competencias
 Authorization: Bearer {{token}}

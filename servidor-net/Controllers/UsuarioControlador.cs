@@ -20,6 +20,27 @@ public class UsuariosController : ControllerBase
         this.authServicio = authServicio;
     }
 
+    // GET api/usuarios
+    [HttpGet]
+    public async Task<ActionResult<List<UsuarioDto>>> Listar()
+    {
+        return Ok(await usuarioServicio.ListarUsuariosAsync());
+    }
+
+    // GET api/usuarios/{id}
+    [HttpGet("{id}")]
+    public async Task<ActionResult<UsuarioDto>> Obtener(string id)
+    {
+        if (!int.TryParse(id, out int usuarioId) || usuarioId < 1)
+            return BadRequest(Errores.IdInvalido());
+
+        UsuarioDto? usuario = await usuarioServicio.ObtenerUsuarioAsync(usuarioId);
+        if (usuario == null)
+            return NotFound(new { mensaje = "El usuario especificado no existe." });
+
+        return Ok(usuario);
+    }
+
     // POST api/usuarios/registro
     [HttpPost()]
     [AllowAnonymous]
