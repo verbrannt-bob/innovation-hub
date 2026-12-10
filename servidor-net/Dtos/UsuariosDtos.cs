@@ -53,7 +53,10 @@ public record LoginDto(
 
 public record TokenDto(
     string Token,
-    string Email
+    string Email,
+    [property: JsonPropertyName("_id")] string UsuarioId,
+    string Nombre,
+    string Apellido1
 );
 
 public record AgregarCompetenciaUsuarioDto(

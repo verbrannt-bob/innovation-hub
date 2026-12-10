@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import fotoPerfilDefecto from '../../assets/fotoPerfilDefecto.jpg'
 import {
     obtenerUsuarioId,
-    obtenerIniciativasPorMiembro,
+    obtenerIniciativas,
     obtenerCompetencias,
     agregarCompetenciaAUsuario
 } from '../../api/iniciativasApi'
@@ -19,6 +19,7 @@ function InfoPerfil({ id }) {
     const [cargando, setCargando] = useState(true)
     const [error, setError] = useState(null)
     const [iniciativas, setIniciativas] = useState([])
+    const [errorIniciativas, setErrorIniciativas] = useState(null)
 
 
     const [listaCompetencias, setListaCompetencias] = useState([])
@@ -45,13 +46,10 @@ function InfoPerfil({ id }) {
 
     useEffect(() => {
         async function cargarIniciativas() {
-            if (id) {
-                try {
-                    const res = await obtenerIniciativasPorMiembro(id)
-                    setIniciativas(res ?? [])
-                } catch (e) {
-                    setIniciativas([])
-                }
+            try {
+                setIniciativas(await obtenerIniciativas() ?? [])
+            } catch (e) {
+                setErrorIniciativas(e.message)
             }
         }
         cargarIniciativas()
@@ -102,6 +100,19 @@ function InfoPerfil({ id }) {
 
 
     const esMiPerfil = usuarioSesion?.email === usuario.email
+    const iniciativasPropias = iniciativas.filter(
+        iniciativa => String(iniciativa.propietarioId) === String(id)
+    )
+    const iniciativasComoMiembro = iniciativas.filter(iniciativa => {
+        const esPropia = String(iniciativa.propietarioId) === String(id)
+        const esMiembro = iniciativa.miembros?.some(miembro => {
+            const miembroId = typeof miembro === 'object' && miembro !== null
+                ? miembro.usuarioId ?? miembro._id
+                : miembro
+            return String(miembroId) === String(id)
+        })
+        return !esPropia && esMiembro
+    })
 
     return (
         <section className="row d-flex justify-content-start align-items-top perfil-usuario">
@@ -198,9 +209,9 @@ function InfoPerfil({ id }) {
                 <h3 className="etiqueta">Intereses</h3>
                 <div>
                     {usuario.intereses?.map((interes, index) => (
-                        <p className="card m-0 mt-1 p-1 d-flex flex-row align-items-center gap-3 tarjeta-perfil" key={index}>
+                        <p className="card m-0 mt-1 p-1 d-flex flex-row align-items-center gap-3 tarjeta-perfil" key={interes.interesId ?? index}>
                             <FontAwesomeIcon icon={faBrain} size="xs" color="#00a896" />
-                            <span>{interes}</span>
+                            <span>{typeof interes === 'string' ? interes : interes.nombre}</span>
                         </p>
                     ))}
                 </div>
@@ -208,18 +219,38 @@ function InfoPerfil({ id }) {
 
             <div className="col-12 mt-3">
                 <h3 className="etiqueta">Iniciativas</h3>
+                {errorIniciativas && <p className="text-danger">Error al cargar iniciativas: {errorIniciativas}</p>}
+                <h4 className="h6 mt-3">Como propietario</h4>
                 <div>
-                    {iniciativas?.map((iniciativa) => (
+                    {iniciativasPropias.map((iniciativa) => (
                         <div className="card m-0 mt-1 p-2 d-flex flex-row align-items-center justify-content-between tarjeta-perfil" key={iniciativa._id}>
                             <div className="d-flex align-items-center gap-2">
                                 <FontAwesomeIcon icon={faLightbulb} size="xs" color="#00a896" />
                                 <span>{iniciativa.titulo}</span>
                             </div>
+                            <span className="badge text-bg-primary me-auto ms-3">Propietario</span>
                             <NavLink to={`/iniciativa/${iniciativa._id}`}>
                                 <button className='btn btn-sm btn-outline-primary'>Detalles</button>
                             </NavLink>
                         </div>
                     ))}
+                    {iniciativasPropias.length === 0 && <p className="text-muted">No tiene iniciativas como propietario.</p>}
+                </div>
+                <h4 className="h6 mt-3">Como miembro</h4>
+                <div>
+                    {iniciativasComoMiembro.map((iniciativa) => (
+                        <div className="card m-0 mt-1 p-2 d-flex flex-row align-items-center justify-content-between tarjeta-perfil" key={iniciativa._id}>
+                            <div className="d-flex align-items-center gap-2">
+                                <FontAwesomeIcon icon={faLightbulb} size="xs" color="#00a896" />
+                                <span>{iniciativa.titulo}</span>
+                            </div>
+                            <span className="badge text-bg-secondary me-auto ms-3">Miembro</span>
+                            <NavLink to={`/iniciativa/${iniciativa._id}`}>
+                                <button className='btn btn-sm btn-outline-primary'>Detalles</button>
+                            </NavLink>
+                        </div>
+                    ))}
+                    {iniciativasComoMiembro.length === 0 && <p className="text-muted">No tiene iniciativas como miembro.</p>}
                 </div>
             </div>
         </section>

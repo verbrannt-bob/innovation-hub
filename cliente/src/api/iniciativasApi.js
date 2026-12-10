@@ -119,10 +119,6 @@ export function loginApi(credenciales) {
     return pedir('/usuarios/login', 'POST', credenciales)
 }
 
-export function obtenerIniciativasPorMiembro(usuarioId) {
-    return pedir('/iniciativas/miembro/' + usuarioId)
-}
-
 export function obtenerCompetencias() {
     return pedir('/competencias')
 }

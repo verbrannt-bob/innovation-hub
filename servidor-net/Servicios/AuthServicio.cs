@@ -209,7 +209,13 @@ public class AuthServicio
             return null;
         }
         string token = CrearToken(usuario);
-        return new TokenDto(token, usuario.Email);
+        return new TokenDto(
+            token,
+            usuario.Email,
+            usuario.UsuarioId.ToString(),
+            usuario.Nombre,
+            usuario.Apellido1
+        );
     }
 
 
