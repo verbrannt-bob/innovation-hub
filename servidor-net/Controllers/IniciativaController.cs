@@ -52,6 +52,28 @@ public class IniciativasController : ControllerBase
         return CreatedAtAction(nameof(Obtener), new { id = nuevaId }, creada);
     }
 
+    // PUT api/iniciativas/{id}
+    [HttpPut("{id}")]
+    public async Task<IActionResult> Actualizar(string id, [FromBody] ActualizarIniciativaDto dto)
+    {
+        if (!int.TryParse(id, out int iniciativaId) || iniciativaId < 1)
+            return BadRequest(Errores.IdInvalido());
+
+        var errores = await servicio.ValidarActualizarIniciativaAsync(iniciativaId, dto);
+        if (errores.Count > 0)
+        {
+            if (errores.ContainsKey("IniciativaId"))
+                return NotFound(errores);
+
+            return BadRequest(errores);
+        }
+
+        if (!await servicio.ActualizarIniciativaAsync(iniciativaId, dto))
+            return NotFound(new { mensaje = "La iniciativa especificada no existe." });
+
+        return NoContent();
+    }
+
     // PATCH api/iniciativas/{id}/nuevoMiembro
     [HttpPatch("{id}/nuevoMiembro")]
     public async Task<IActionResult> AgregarMiembro(string id, [FromBody] AgregarMiembro dto)

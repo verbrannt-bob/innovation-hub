@@ -215,6 +215,84 @@ public class IniciativaServicio
         return iniciativa.IniciativaId;
     }
 
+    public async Task<Dictionary<string, string>> ValidarActualizarIniciativaAsync(
+        int iniciativaId,
+        ActualizarIniciativaDto dto)
+    {
+        var iniciativa = await contexto.Iniciativas
+            .AsNoTracking()
+            .FirstOrDefaultAsync(i => i.IniciativaId == iniciativaId);
+
+        if (iniciativa == null)
+            return new Dictionary<string, string>
+            {
+                ["IniciativaId"] = "La iniciativa especificada no existe."
+            };
+
+        var dtoParaValidar = new CrearIniciativaDto(
+            dto.Titulo,
+            dto.Tipo,
+            dto.Resumen,
+            dto.Descripcion,
+            dto.Problema,
+            dto.Beneficiados,
+            dto.Categoria,
+            dto.CantidadIntegrantes,
+            dto.Visibilidad,
+            dto.Estado,
+            iniciativa.PropietarioId.ToString(),
+            dto.Competencias,
+            dto.Etiquetas,
+            null
+        );
+
+        return await ValidarIniciativaAsync(dtoParaValidar);
+    }
+
+    public async Task<bool> ActualizarIniciativaAsync(int iniciativaId, ActualizarIniciativaDto dto)
+    {
+        var iniciativa = await contexto.Iniciativas
+            .Include(i => i.Competencias)
+            .Include(i => i.Etiquetas)
+            .FirstOrDefaultAsync(i => i.IniciativaId == iniciativaId);
+
+        if (iniciativa == null)
+            return false;
+
+        iniciativa.Titulo = dto.Titulo!.Trim();
+        iniciativa.Tipo = dto.Tipo!;
+        iniciativa.Resumen = dto.Resumen!.Trim();
+        iniciativa.Descripcion = dto.Descripcion!.Trim();
+        iniciativa.Problema = dto.Problema!.Trim();
+        iniciativa.Beneficiados = dto.Beneficiados!.Trim();
+        iniciativa.Categoria = dto.Categoria!;
+        iniciativa.CantidadIntegrantes = dto.CantidadIntegrantes!.Value;
+        iniciativa.Visibilidad = dto.Visibilidad!;
+        iniciativa.Estado = dto.Estado!;
+        iniciativa.FechaUltimaModificacion = DateOnly.FromDateTime(DateTime.Now);
+
+        if (dto.Competencias != null)
+        {
+            iniciativa.Competencias.Clear();
+            var competencias = await contexto.Competencias
+                .Where(c => dto.Competencias.Contains(c.CompetenciaId))
+                .ToListAsync();
+            iniciativa.Competencias.AddRange(competencias);
+        }
+
+        if (dto.Etiquetas != null)
+        {
+            contexto.Etiquetas.RemoveRange(iniciativa.Etiquetas);
+            iniciativa.Etiquetas.Clear();
+
+            foreach (var etiqueta in dto.Etiquetas.Select(e => e.Trim()).Distinct())
+                iniciativa.Etiquetas.Add(new Etiqueta { Nombre = etiqueta });
+        }
+
+        await contexto.SaveChangesAsync();
+        return true;
+    }
+
     public async Task<Dictionary<string, string>> ValidarAgregarMiembroAsync(int iniciativaId, AgregarMiembro dto)
     {
         var errores = new Dictionary<string, string>();

@@ -75,7 +75,9 @@ function FormularioEditarIniciativa() {
         const { name, value } = e.target
         setFormData(prev => ({
             ...prev,
-            [name]: value
+            [name]: e.target.type === 'number'
+                ? (value === '' ? null : Number(value))
+                : value
         }))
     }
 

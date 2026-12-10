@@ -127,6 +127,27 @@ Content-Type: application/json
 
 ###
 
+# Actualizar una iniciativa creada en pruebas
+PUT {{api}}/iniciativas/{{nuevaIniciativaId}}
+Content-Type: application/json
+
+{
+  "titulo": "Campus Conectado Cenfotec",
+  "tipo": "Idea",
+  "resumen": "Red colaborativa para conectar estudiantes de distintas carreras en proyectos reales.",
+  "descripcion": "Plataforma web que facilita la formación de equipos multidisciplinarios dentro de la universidad.",
+  "problema": "Falta de visibilidad entre estudiantes de diferentes áreas.",
+  "beneficiados": "Estudiantes, docentes y administrativos de UCenfotec.",
+  "categoria": "Tecnología",
+  "cantidadIntegrantes": 4,
+  "visibilidad": "Pública",
+  "estado": "En formación de equipo",
+  "competencias": [{{competenciaId}}, {{competenciaId2}}],
+  "etiquetas": ["Innovación", "Comunidad"]
+}
+
+###
+
 # Agregar un miembro directamente a una iniciativa
 PATCH {{api}}/iniciativas/1/nuevoMiembro
 Authorization: Bearer {{token}}

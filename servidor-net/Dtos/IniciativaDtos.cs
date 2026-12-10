@@ -43,6 +43,21 @@ public record CrearIniciativaDto(
     List<string>? Miembros
 );
 
+public record ActualizarIniciativaDto(
+    string? Titulo,
+    string? Tipo,
+    string? Resumen,
+    string? Descripcion,
+    string? Problema,
+    string? Beneficiados,
+    string? Categoria,
+    int? CantidadIntegrantes,
+    string? Visibilidad,
+    string? Estado,
+    List<int>? Competencias,
+    List<string>? Etiquetas
+);
+
 //PATCH /api/iniciativas/:id/nuevoMiembro
 public record AgregarMiembro(int? MiembroId);
 
