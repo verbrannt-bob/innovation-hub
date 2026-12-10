@@ -90,17 +90,17 @@ function FormularioEditarIniciativa() {
         }))
     }
 
-    const handleEliminarMiembro = async (miembroId, email) => {
+    const handleEliminarMiembro = async (miembroId) => {
         setError(null)
         // Impedir que se intente eliminar al propietario
-        if (email === iniciativa.propietario?.email) {
+        if (String(miembroId) === String(iniciativa.propietarioId)) {
             setError('No se puede eliminar al propietario de la iniciativa.')
             return
         }
 
         try {
             await eliminarMiembroIniciativa(id, miembroId)
-            setMiembros(miembros.filter(m => (m._id || m.email) !== (miembroId || email)))
+            setMiembros(prev => prev.filter(m => String(m.usuarioId ?? m._id) !== String(miembroId)))
         } catch (err) {
             setError(err.message || 'Error al eliminar el miembro.')
         }
@@ -319,9 +319,10 @@ function FormularioEditarIniciativa() {
                 <h6 className="fw-bold mb-2">Miembros Actuales ({miembros.length})</h6>
                 <div className="d-flex flex-column gap-2">
                     {miembros.map((miembro) => {
-                        const esPropietario = miembro.email === iniciativa?.propietario?.email
+                        const miembroId = miembro.usuarioId ?? miembro._id
+                        const esPropietario = String(miembroId) === String(iniciativa?.propietarioId)
                         return (
-                            <div key={miembro._id || miembro.email} className="d-flex align-items-center justify-content-between p-2 bg-white rounded border">
+                            <div key={miembroId ?? miembro.email} className="d-flex align-items-center justify-content-between p-2 bg-white rounded border">
                                 <div className="d-flex align-items-center gap-2">
                                     <FontAwesomeIcon icon={faUser} size="xs" className="text-primary" />
                                     <span className="small">
@@ -333,7 +334,7 @@ function FormularioEditarIniciativa() {
                                     <button
                                         type="button"
                                         className="btn btn-sm btn-outline-danger py-0 px-2"
-                                        onClick={() => handleEliminarMiembro(miembro._id, miembro.email)}
+                                        onClick={() => handleEliminarMiembro(miembroId)}
                                         title="Eliminar miembro"
                                     >
                                         <FontAwesomeIcon icon={faTrashCan} size="xs" /> Eliminar

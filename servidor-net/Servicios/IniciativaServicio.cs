@@ -2,6 +2,7 @@ using servidor_net.Dtos;
 using servidor_net.Datos;
 using servidor_net.Utilidades;
 using servidor_net.Modelos;
+using servidor_net.Constantes;
 using Microsoft.EntityFrameworkCore;
 
 namespace servidor_net.Servicios;
@@ -414,6 +415,18 @@ public class IniciativaServicio
             return false;
 
         iniciativa.Miembros.Remove(miembro);
+        Solicitud? solicitudAceptada = await contexto.Solicitudes
+            .Where(s =>
+                s.IniciativaId == iniciativaId &&
+                s.UsuarioId == miembroId &&
+                s.Estado == ConstantesSolicitud.Aceptada)
+            .OrderByDescending(s => s.FechaSolicitud)
+            .ThenByDescending(s => s.SolicitudId)
+            .FirstOrDefaultAsync();
+
+        if (solicitudAceptada != null)
+            solicitudAceptada.Estado = ConstantesSolicitud.Pendiente;
+
         iniciativa.FechaUltimaModificacion = DateOnly.FromDateTime(DateTime.Now);
 
         await contexto.SaveChangesAsync();
