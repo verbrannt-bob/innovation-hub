@@ -3,6 +3,7 @@ public class Iniciativa
 {
     public int IniciativaId { get; set; }
     public String Titulo { get; set; } = "";
+    public String Tipo { get; set; } = "";
     public String Resumen { get; set; } = "";
     public String Descripcion { get; set; } = "";
     public String Problema { get; set; } = "";

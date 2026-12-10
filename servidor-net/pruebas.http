@@ -81,6 +81,7 @@ Content-Type: application/json
 
 {
   "titulo": "Campus Conectado Cenfotec",
+  "tipo": "Idea",
   "resumen": "Red colaborativa para conectar estudiantes de distintas carreras en proyectos reales.",
   "descripcion": "Plataforma web que facilita la formación de equipos multidisciplinarios dentro de la universidad para resolver retos tecnológicos y sociales.",
   "problema": "Falta de visibilidad entre estudiantes de diferentes áreas para formar equipos de trabajo.",

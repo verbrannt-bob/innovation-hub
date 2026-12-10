@@ -2,6 +2,13 @@ namespace servidor_net.Utilidades;
 
 public static class ConstantesIniciativa
 {
+    public static readonly HashSet<string> TiposValidos = new(StringComparer.Ordinal)
+    {
+        "Idea",
+        "Reto",
+        "Necesidad"
+    };
+
     public static readonly HashSet<string> CategoriasValidas = new(StringComparer.Ordinal)
     {
         "Tecnología",

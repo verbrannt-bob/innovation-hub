@@ -25,6 +25,7 @@ public class IniciativaServicio
             .Select(i => new IniciativaDto(
                 i.IniciativaId.ToString(),
                 i.Titulo,
+                i.Tipo,
                 i.Resumen,
                 i.Descripcion,
                 i.Problema,
@@ -51,6 +52,7 @@ public class IniciativaServicio
             .Select(i => new IniciativaDto(
                 i.IniciativaId.ToString(),
                 i.Titulo,
+                i.Tipo,
                 i.Resumen,
                 i.Descripcion,
                 i.Problema,
@@ -104,6 +106,9 @@ public class IniciativaServicio
             errores["CantidadIntegrantes"] = "La cantidad de integrantes debe ser al menos 1.";
 
         // 2. Validación de CHECK Constraints
+        if (string.IsNullOrWhiteSpace(dto.Tipo) || !ConstantesIniciativa.TiposValidos.Contains(dto.Tipo))
+            errores["Tipo"] = $"Tipo inválido. Valores permitidos: {string.Join(", ", ConstantesIniciativa.TiposValidos)}.";
+
         if (string.IsNullOrWhiteSpace(dto.Categoria) || !ConstantesIniciativa.CategoriasValidas.Contains(dto.Categoria))
             errores["Categoria"] = $"Categoría inválida. Valores permitidos: {string.Join(", ", ConstantesIniciativa.CategoriasValidas)}.";
 
@@ -175,6 +180,7 @@ public class IniciativaServicio
         var iniciativa = new Iniciativa
         {
             Titulo = dto.Titulo!.Trim(),
+            Tipo = dto.Tipo!,
             Resumen = dto.Resumen!.Trim(),
             Descripcion = dto.Descripcion!.Trim(),
             Problema = dto.Problema!.Trim(),

@@ -1,3 +1,6 @@
+Use DBInnovationHub
+GO
+
 -- ============================================================================
 -- 1. JOIN entre dos tablas relacionadas 1 a muchos (1:N)
 -- Qué hace: Obtiene el título, visibilidad y estado de todas las iniciativas

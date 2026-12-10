@@ -21,7 +21,7 @@ DECLARE @IniciativaId INT = 1;
 SELECT 
     CAST(IniciativaId AS VARCHAR(50)) AS _id,
     Titulo,
-    'Idea' AS tipo, -- Valor por defecto/compatibilidad con el contrato actual de MongoDB
+    Tipo AS tipo,
     Resumen,
     Descripcion,
     Problema,

@@ -71,6 +71,7 @@ Generado en SQL Server Management Studio
 | :--- | :--- | :--- | :--- | :--- |
 | `IniciativaId` | `INT` | Sí | PK | `IDENTITY(1,1)` |
 | `Titulo` | `VARCHAR(50)` | Sí | - | - |
+| `Tipo` | `VARCHAR(20)` | Sí | - | Valores permitidos: `'Idea'`, `'Reto'`, `'Necesidad'` |
 | `Resumen` | `VARCHAR(512)` | Sí | - | - |
 | `Descripcion` | `VARCHAR(1024)` | Sí | - | - |
 | `Problema` | `VARCHAR(512)` | Sí | - | - |
@@ -229,7 +230,7 @@ El inventario no refleja la colección de Proyectos ya que no se pudo completar 
 | Colección (MongoDB) | Tabla Equivalente (SQL) | Observaciones de Migración |
 | :--- | :--- | :--- |
 | **`Competencia`** | `Competencia` | Mapeo directo 1 a 1 (`_id` $\rightarrow$ `CompetenciaId`, `nombre` $\rightarrow$ `Nombre`). |
-| **`Iniciativa`** | `Iniciativa` | Se omiten campos exclusivos de Mongo como `tipo` (o se normalizan) y los arreglos se extraen a tablas intermedias/hijas. |
+| **`Iniciativa`** | `Iniciativa` | `tipo` se conserva en `Iniciativa.Tipo`; los arreglos se extraen a tablas intermedias/hijas. |
 | **`Usuario`** | `Usuario` | El campo `disponibilidad` (String) se normaliza extrayéndolo a un catálogo (`Disponibilidad`) + un campo de detalle (`DisponibilidadDetalles`). |
 | **`Solicitudes`** | `Solicitud` | Los campos de texto `competenciaAportar` y `disponibilidad` se normalizan hacia catálogos mediante llaves foráneas. |
 
@@ -311,6 +312,7 @@ El inventario no refleja la colección de Proyectos ya que no se pudo completar 
 | 1 | Parcial | De 5 a 10 horas por semana |
 | 2 | Medio Tiempo | De 15 a 20 horas por semana |
 | 3 | Tiempo Completo | Más de 30 horas por semana |
+| 4 | Otro | Definida por el usuario |
 
 ##### Tecnologia
 | TecnologiaId | Nombre |
@@ -351,11 +353,11 @@ El inventario no refleja la colección de Proyectos ya que no se pudo completar 
 | 3 | 3 |
 
 ##### Iniciativa
-| IniciativaId | Titulo | Resumen | Descripcion | Problema | Beneficiados | Categoria | CantidadIntegrantes | Visibilidad | Estado | PropietarioId | FechaCreacion | FechaUltimaModificacion |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | EcoRuta IoT | Monitoreo de recolección de residuos con IoT | Prototipos de sensores ultrasónicos solares conectados por LoRaWAN para optimizar rutas municipales. | Rutas fijas sin conocer el nivel de llenado generan gasto excesivo de combustible. | Municipalidades y ciudadanos urbanos | Sostenibilidad | 3 | Institucional | Convertida de proyecto | 2 | 2026-11-13 | 2026-11-15 |
-| 2 | TutorIA Académica | Asistente virtual para tutorías universitarias | Plataforma web con modelos de lenguaje para resolver dudas frecuentes de cursos introductorios. | Alta demanda de consultas fuera de horario de atención docente. | Estudiantes de primer ingreso | Educación | 4 | Pública | En formación de equipo | 1 | 2026-11-14 | 2026-11-14 |
-| 3 | Portal Interno de Métricas | Tablero de control para gestión de innovación | Sistema privado para dar seguimiento a indicadores clave de los proyectos incubados. | Dispersión de reportes en hojas de cálculo manuales. | Dirección de Innovación | Negocios y emprendimiento | 2 | Privada | Borrador | 3 | 2026-11-16 | 2026-11-16 |
+| IniciativaId | Titulo | Tipo | Resumen | Descripcion | Problema | Beneficiados | Categoria | CantidadIntegrantes | Visibilidad | Estado | PropietarioId | FechaCreacion | FechaUltimaModificacion |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | EcoRuta IoT | Idea | Monitoreo de recolección de residuos con IoT | Prototipos de sensores ultrasónicos solares conectados por LoRaWAN para optimizar rutas municipales. | Rutas fijas sin conocer el nivel de llenado generan gasto excesivo de combustible. | Municipalidades y ciudadanos urbanos | Sostenibilidad | 3 | Institucional | Convertida de proyecto | 2 | 2026-11-13 | 2026-11-15 |
+| 2 | TutorIA Académica | Reto | Asistente virtual para tutorías universitarias | Plataforma web con modelos de lenguaje para resolver dudas frecuentes de cursos introductorios. | Alta demanda de consultas fuera de horario de atención docente. | Estudiantes de primer ingreso | Educación | 4 | Pública | En formación de equipo | 1 | 2026-11-14 | 2026-11-14 |
+| 3 | Portal Interno de Métricas | Necesidad | Tablero de control para gestión de innovación | Sistema privado para dar seguimiento a indicadores clave de los proyectos incubados. | Dispersión de reportes en hojas de cálculo manuales. | Dirección de Innovación | Negocios y emprendimiento | 2 | Privada | Borrador | 3 | 2026-11-16 | 2026-11-16 |
 
 ---
 
@@ -454,7 +456,7 @@ Se toma como referencia la iniciativa **EcoRuta** (`_id: 6af6561dc2308a4f13da8e5
 | :--- | :--- | :--- | :--- | :--- |
 | `_id` | `ObjectId('6af6561dc2308a4f13da8e5b')` | `Iniciativa.IniciativaId` | `1` | **Conservado** |
 | `titulo` | `'EcoRuta: Monitoreo y optimización...'` | `Iniciativa.Titulo` | `'EcoRuta IoT'` | **Conservado** (Ajustado a `VARCHAR(50)`) |
-| `tipo` | `'Idea'` | *(Ciclo de vida `Iniciativa` $\rightarrow$ `Proyecto`)* | `Iniciativa.Estado = 'Convertida de proyecto'` | **Transformado** (En SQL, el paso de Idea a Proyecto es una entidad separada) |
+| `tipo` | `'Idea'` | `Iniciativa.Tipo` | `'Idea'` | **Conservado** (Validado por `CHECK`) |
 | `resumen` | `'Sistema basado en sensores ultrasónicos...'` | `Iniciativa.Resumen` | `'Monitoreo de recolección de residuos con IoT'` | **Conservado** |
 | `descripcion` | `'La iniciativa busca desarrollar prototipos...'` | `Iniciativa.Descripcion` | `'Prototipos de sensores ultrasónicos solares...'` | **Conservado** |
 | `problema` | `'Los camiones recolectores siguen rutas fijas...'` | `Iniciativa.Problema` | `'Rutas fijas sin conocer el nivel de llenado...'` | **Conservado** |

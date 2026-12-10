@@ -7,6 +7,7 @@ namespace servidor_net.Dtos;
 public record IniciativaDto(
         [property: JsonPropertyName("_id")] string IniciativaId,
         String Titulo,
+        String Tipo,
         String Resumen,
         String Descripcion,
         String Problema,
@@ -27,6 +28,7 @@ public record IniciativaDto(
 //Entrada
 public record CrearIniciativaDto(
     string? Titulo,
+    string? Tipo,
     string? Resumen,
     string? Descripcion,
     string? Problema,

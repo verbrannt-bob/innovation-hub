@@ -72,6 +72,7 @@ ADD CONSTRAINT FK_UsuarioInteresUsuarioId FOREIGN KEY(UsuarioId) REFERENCES Usua
 CREATE TABLE Iniciativa(
 	IniciativaId INT IDENTITY(1,1) PRIMARY KEY NOT NULL,
 	Titulo VARCHAR(50) NOT NULL,
+	Tipo VARCHAR(20) NOT NULL,
 	Resumen VARCHAR(512) NOT NULL,
 	Descripcion VARCHAR(1024) NOT NULL,
 	Problema VARCHAR(512) NOT NULL,
@@ -87,6 +88,7 @@ CREATE TABLE Iniciativa(
 
 ALTER TABLE Iniciativa
 ADD CONSTRAINT FK_IniciativaPropietarioId FOREIGN KEY(PropietarioId) REFERENCES Usuario(UsuarioId),
+	CONSTRAINT CK_IniciativaTipo CHECK(Tipo IN ('Idea', 'Reto', 'Necesidad')),
 	CONSTRAINT CK_IniciativaCategoria CHECK(Categoria IN ('Tecnología', 'Educación', 'Sostenibilidad', 'Impacto Social', 'Negocios y emprendimiento', 'Salud y bienestar', 'Cultura y creatividad', 'Otro')),
 	CONSTRAINT CK_IniciativaVisibilidad CHECK(Visibilidad IN ('Pública', 'Institucional', 'Restringida', 'Privada')),
 	CONSTRAINT CK_IniciativaEstado CHECK(Estado IN ('Borrador', 'Publicada', 'En formación de equipo', 'Convertida de proyecto', 'Archivada'))

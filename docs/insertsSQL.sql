@@ -19,7 +19,8 @@ INSERT INTO Interes (Nombre) VALUES
 INSERT INTO Disponibilidad (Nombre, Detalles) VALUES
 ('Parcial', 'De 5 a 10 horas por semana'),
 ('Medio Tiempo', 'De 15 a 20 horas por semana'),
-('Tiempo Completo', 'Más de 30 horas por semana');
+('Tiempo Completo', 'Más de 30 horas por semana'),
+('Otro', 'Definida por el usuario');
 
 INSERT INTO Tecnologia (Nombre) VALUES
 ('LoRaWAN'),
@@ -49,10 +50,10 @@ INSERT INTO UsuarioInteres (UsuarioId, InteresId) VALUES
 (2, 1),
 (3, 3);
 
-INSERT INTO Iniciativa (Titulo, Resumen, Descripcion, Problema, Beneficiados, Categoria, CantidadIntegrantes, Visibilidad, Estado, PropietarioId, FechaCreacion, FechaUltimaModificacion) VALUES
-('EcoRuta IoT', 'Monitoreo de recolección de residuos con IoT', 'Prototipos de sensores ultrasónicos solares conectados por LoRaWAN para optimizar rutas municipales.', 'Rutas fijas sin conocer el nivel de llenado generan gasto excesivo de combustible.', 'Municipalidades y ciudadanos urbanos', 'Sostenibilidad', 3, 'Institucional', 'Convertida de proyecto', 2, '2026-11-13', '2026-11-15'),
-('TutorIA Académica', 'Asistente virtual para tutorías universitarias', 'Plataforma web con modelos de lenguaje para resolver dudas frecuentes de cursos introductorios.', 'Alta demanda de consultas fuera de horario de atención docente.', 'Estudiantes de primer ingreso', 'Educación', 4, 'Pública', 'En formación de equipo', 1, '2026-11-14', '2026-11-14'),
-('Portal Interno de Métricas', 'Tablero de control para gestión de innovación', 'Sistema privado para dar seguimiento a indicadores clave de los proyectos incubados.', 'Dispersión de reportes en hojas de cálculo manuales.', 'Dirección de Innovación', 'Negocios y emprendimiento', 2, 'Privada', 'Borrador', 3, '2026-11-16', '2026-11-16');
+INSERT INTO Iniciativa (Titulo, Tipo, Resumen, Descripcion, Problema, Beneficiados, Categoria, CantidadIntegrantes, Visibilidad, Estado, PropietarioId, FechaCreacion, FechaUltimaModificacion) VALUES
+('EcoRuta IoT', 'Idea', 'Monitoreo de recolección de residuos con IoT', 'Prototipos de sensores ultrasónicos solares conectados por LoRaWAN para optimizar rutas municipales.', 'Rutas fijas sin conocer el nivel de llenado generan gasto excesivo de combustible.', 'Municipalidades y ciudadanos urbanos', 'Sostenibilidad', 3, 'Institucional', 'Convertida de proyecto', 2, '2026-11-13', '2026-11-15'),
+('TutorIA Académica', 'Reto', 'Asistente virtual para tutorías universitarias', 'Plataforma web con modelos de lenguaje para resolver dudas frecuentes de cursos introductorios.', 'Alta demanda de consultas fuera de horario de atención docente.', 'Estudiantes de primer ingreso', 'Educación', 4, 'Pública', 'En formación de equipo', 1, '2026-11-14', '2026-11-14'),
+('Portal Interno de Métricas', 'Necesidad', 'Tablero de control para gestión de innovación', 'Sistema privado para dar seguimiento a indicadores clave de los proyectos incubados.', 'Dispersión de reportes en hojas de cálculo manuales.', 'Dirección de Innovación', 'Negocios y emprendimiento', 2, 'Privada', 'Borrador', 3, '2026-11-16', '2026-11-16');
 
 -- =============================================
 -- NIVEL 4: IniciativaCompetencia, IniciativaMiembro, Etiqueta, Solicitud, Proyecto

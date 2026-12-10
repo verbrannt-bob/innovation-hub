@@ -95,12 +95,13 @@ INSERT INTO UsuarioInteres (UsuarioId, InteresId) VALUES
 
 -- 7. Iniciativa (Estado IN ('Borrador', 'Publicada', 'En formación de equipo', 'Convertida de proyecto', 'Archivada'))
 INSERT INTO Iniciativa (
-    Titulo, Resumen, Descripcion, Problema, Beneficiados, Categoria,
+    Titulo, Tipo, Resumen, Descripcion, Problema, Beneficiados, Categoria,
     CantidadIntegrantes, Visibilidad, Estado, PropietarioId,
     FechaCreacion, FechaUltimaModificacion
 ) VALUES
 (
     'EcoRuta Campus',
+    'Idea',
     'Plataforma de carpooling y movilidad sostenible para estudiantes universitarios.',
     'Aplicación web y móvil que conecta estudiantes que viajan desde zonas cercanas hacia el campus universitario para compartir transporte, reducir emisiones de CO2 y ahorrar costos de traslado.',
     'Alta congestión vehicular, falta de parqueos y alto costo de transporte diario para estudiantes.',
@@ -111,6 +112,7 @@ INSERT INTO Iniciativa (
 ),
 (
     'TutorIA Académica',
+    'Reto',
     'Asistente inteligente de tutorías personalizadas para cursos de programación.',
     'Sistema basado en procesamiento de lenguaje natural que guía a estudiantes de primer ingreso en la resolución paso a paso de ejercicios de lógica y algoritmos sin darles la respuesta directa.',
     'Alta tasa de deserción y reprobación en los primeros cursos de programación por falta de acompañamiento personalizado.',
@@ -121,6 +123,7 @@ INSERT INTO Iniciativa (
 ),
 (
     'Finanzas Claras PYME',
+    'Idea',
     'Herramienta de flujo de caja y proyección financiera para microemprendedores.',
     'Tablero visual simplificado para que pequeños comercios registren ventas, gastos fijos y reciban alertas tempranas de liquidez sin necesitar conocimientos contables avanzados.',
     'Más del 60% de los microemprendimientos fracasan en sus primeros dos años por desorden en su flujo de caja.',
@@ -131,6 +134,7 @@ INSERT INTO Iniciativa (
 ),
 (
     'Red Verde Comunitaria',
+    'Necesidad',
     'Mapa colaborativo de puntos de reciclaje y compostaje municipal.',
     'Directorio geolocalizado con horarios de recolección, tipos de residuos aceptados y sistema de recompensas vecinales para incentivar el reciclaje.',
     'Desconocimiento de los puntos activos de acopio y baja tasa de separación de residuos valorizables.',
