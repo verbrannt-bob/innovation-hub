@@ -13,6 +13,7 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
         confirmarPassword: '',
         tipo: TIPOS_MIEMBRO[0],
         carrera: '',
+        descripcion: '',
         disponibilidadId: '',
         disponibilidadDetalles: '',
         aceptaTerminos: false
@@ -81,6 +82,15 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
             return
         }
 
+        if (!formData.descripcion.trim()) {
+            setError('La descripción personal es obligatoria.')
+            return
+        }
+        if (formData.descripcion.trim().length > 255) {
+            setError('La descripción personal no puede exceder los 255 caracteres.')
+            return
+        }
+
         if (!formData.disponibilidadId) {
             setError('Debe seleccionar una disponibilidad.')
             return
@@ -107,7 +117,8 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                     disponibilidadDetalles: seleccionoOtraDisponibilidad
                         ? formData.disponibilidadDetalles.trim()
                         : null,
-                    intereses
+                    descripcion: formData.descripcion.trim(),
+                    intereses: intereses.map(nombre => ({ interesId: 0, nombre }))
                 })
             }
         } catch (err) {
@@ -250,6 +261,22 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                         required
                     />
                 </div>
+            </div>
+
+            <div className="mb-3">
+                <label htmlFor="descripcion" className="form-label fw-semibold mb-1">
+                    Descripción personal <span className="text-danger">*</span>
+                </label>
+                <textarea
+                    id="descripcion"
+                    name="descripcion"
+                    className="form-control form-control-sm"
+                    value={formData.descripcion}
+                    onChange={handleChange}
+                    maxLength={255}
+                    rows={3}
+                    required
+                />
             </div>
 
             <div className="row g-3 mb-3">

@@ -45,8 +45,8 @@ Content-Type: application/json
   "descripcion": "Desarrollador full-stack interesado en proyectos de innovación educativa.",
   "aceptaTerminos": true,
   "intereses": [
-    { "nombre": "Inteligencia Artificial" },
-    { "nombre": "Educación Digital" }
+    { "interesId": 0, "nombre": "Inteligencia Artificial" },
+    { "interesId": 0, "nombre": "Educación Digital" }
   ]
 }
 
