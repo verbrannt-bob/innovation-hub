@@ -21,7 +21,7 @@ public class UsuariosController : ControllerBase
     }
 
     // POST api/usuarios/registro
-    [HttpPost("registro")]
+    [HttpPost()]
     [AllowAnonymous]
     public async Task<IActionResult> Registrar([FromBody] CrearUsuarioDto dto)
     {

@@ -19,7 +19,6 @@ public record SolicitudDto(
 );
 
 public record CrearSolicitudDto(
-    int? UsuarioId,
     int? IniciativaId,
     int? CompetenciaId,
     int? DisponibilidadId,

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MaratonApi.Errores;
@@ -44,11 +45,15 @@ public class SolicitudesController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<SolicitudDto>> Crear([FromBody] CrearSolicitudDto dto)
     {
-        var errores = await servicio.ValidarCrearSolicitudAsync(dto);
+        var claimUsuarioId = User.FindFirst("sub") ?? User.FindFirst(ClaimTypes.NameIdentifier);
+        if (!int.TryParse(claimUsuarioId?.Value, out int usuarioId) || usuarioId < 1)
+            return Unauthorized(new { mensaje = "No se pudo identificar al usuario autenticado." });
+
+        var errores = await servicio.ValidarCrearSolicitudAsync(dto, usuarioId);
         if (errores.Count > 0)
             return BadRequest(errores);
 
-        int nuevaId = await servicio.CrearSolicitudAsync(dto);
+        int nuevaId = await servicio.CrearSolicitudAsync(dto, usuarioId);
         SolicitudDto? creada = await servicio.ObtenerSolicitudAsync(nuevaId);
 
         return CreatedAtAction(nameof(Obtener), new { id = nuevaId }, creada);

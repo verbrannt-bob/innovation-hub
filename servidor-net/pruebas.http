@@ -156,7 +156,6 @@ Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-  "usuarioId": 5,
   "iniciativaId": 1,
   "competenciaId": 8,
   "disponibilidadId": 1,

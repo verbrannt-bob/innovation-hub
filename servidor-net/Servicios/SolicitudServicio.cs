@@ -86,7 +86,7 @@ public class SolicitudServicio
             .FirstOrDefaultAsync();
     }
 
-    public async Task<Dictionary<string, string>> ValidarCrearSolicitudAsync(CrearSolicitudDto dto)
+    public async Task<Dictionary<string, string>> ValidarCrearSolicitudAsync(CrearSolicitudDto dto, int usuarioId)
     {
         var errores = new Dictionary<string, string>();
 
@@ -105,9 +105,9 @@ public class SolicitudServicio
             errores["DetalleDisponibilidad"] = "El detalle de disponibilidad no puede exceder los 100 caracteres.";
 
         // 2. Validación de FKs
-        if (dto.UsuarioId is null || dto.UsuarioId < 1)
+        if (usuarioId < 1)
             errores["UsuarioId"] = "Debe indicar un usuario válido.";
-        else if (!await contexto.Usuarios.AnyAsync(u => u.UsuarioId == dto.UsuarioId.Value && u.Estado == "Activa"))
+        else if (!await contexto.Usuarios.AnyAsync(u => u.UsuarioId == usuarioId && u.Estado == "Activa"))
             errores["UsuarioId"] = "El usuario no existe o su cuenta está inactiva.";
 
         if (dto.CompetenciaId is null || dto.CompetenciaId < 1)
@@ -147,16 +147,16 @@ public class SolicitudServicio
             errores["CantidadIntegrantes"] = "La iniciativa ya alcanzó el límite máximo de integrantes.";
         }
 
-        if (dto.UsuarioId.HasValue)
+        if (usuarioId > 0)
         {
-            if (iniciativa.PropietarioId == dto.UsuarioId.Value ||
-                iniciativa.Miembros.Any(m => m.UsuarioId == dto.UsuarioId.Value))
+            if (iniciativa.PropietarioId == usuarioId ||
+                iniciativa.Miembros.Any(m => m.UsuarioId == usuarioId))
             {
                 errores["UsuarioId"] = "El usuario ya es miembro de esta iniciativa.";
             }
 
             bool tienePendiente = await contexto.Solicitudes.AnyAsync(s =>
-                s.UsuarioId == dto.UsuarioId.Value &&
+                s.UsuarioId == usuarioId &&
                 s.IniciativaId == dto.IniciativaId.Value &&
                 s.Estado == ConstantesSolicitud.Pendiente);
 
@@ -169,11 +169,11 @@ public class SolicitudServicio
         return errores;
     }
 
-    public async Task<int> CrearSolicitudAsync(CrearSolicitudDto dto)
+    public async Task<int> CrearSolicitudAsync(CrearSolicitudDto dto, int usuarioId)
     {
         var solicitud = new Solicitud
         {
-            UsuarioId = dto.UsuarioId!.Value,
+            UsuarioId = usuarioId,
             IniciativaId = dto.IniciativaId!.Value,
             CompetenciaId = dto.CompetenciaId!.Value,
             DisponibilidadId = dto.DisponibilidadId!.Value,

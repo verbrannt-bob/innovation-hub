@@ -73,7 +73,7 @@ public class IniciativasController : ControllerBase
     }
 
     // DELETE api/iniciativas/{id}/miembros/{miembroId}
-    [HttpDelete("{id}/miembros/{miembroId}")]
+    [HttpDelete("{id}/miembro/{miembroId}")]
     public async Task<IActionResult> EliminarMiembro(string id, string miembroId)
     {
         if (!int.TryParse(id, out int iniciativaId) || iniciativaId < 1 ||
