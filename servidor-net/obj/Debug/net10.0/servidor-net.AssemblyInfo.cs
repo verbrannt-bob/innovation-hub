@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("servidor-net")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c336a8ee4122104e7b2f5822116789e0746624e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3e4c8667f8b2515a186f7ec8d4e73d5d4fd9b3b9")]
 [assembly: System.Reflection.AssemblyProductAttribute("servidor-net")]
 [assembly: System.Reflection.AssemblyTitleAttribute("servidor-net")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

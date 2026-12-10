@@ -45,13 +45,15 @@ public record CrearIniciativaDto(
     string? Visibilidad,
     string? Estado,
     string? PropietarioId,
-    List<string>? Competencias,
+    List<int>? Competencias,
     List<string>? Etiquetas,
     List<string>? Miembros
 );
 ```
 
-El servicio [`IniciativaServicio.cs`](../servidor-net/Servicios/IniciativaServicio.cs) valida los valores —incluyendo que el propietario y las competencias existan— y crea la entidad `Iniciativa`. Carga las competencias y el usuario propietario existentes, prepara las etiquetas y miembros y solicita la persistencia:
+El DTO incluye `Miembros`, pero `CrearIniciativaAsync` no usa ese campo: agrega al propietario como miembro inicial y los miembros se añaden por medio de las solicitudes.
+
+El servicio [`IniciativaServicio.cs`](../servidor-net/Servicios/IniciativaServicio.cs) valida los valores —incluyendo que el propietario y las competencias existan— y crea la entidad `Iniciativa`. Las competencias se reciben como IDs numéricos; el servicio carga las entidades existentes, crea registros de etiquetas y agrega al propietario como miembro inicial.
 
 ```csharp
 var iniciativa = new Iniciativa
@@ -71,7 +73,27 @@ var iniciativa = new Iniciativa
     FechaUltimaModificacion = hoy
 };
 
-// Se añaden las etiquetas nuevas y se cargan competencias y propietario existentes.
+if (dto.Etiquetas != null && dto.Etiquetas.Count > 0)
+{
+    foreach (var etiqueta in dto.Etiquetas.Select(e => e.Trim()).Distinct())
+        iniciativa.Etiquetas.Add(new Etiqueta { Nombre = etiqueta });
+}
+
+if (dto.Competencias != null && dto.Competencias.Count > 0)
+{
+    var idsCompetencias = dto.Competencias.Distinct().ToList();
+    var competencias = await contexto.Competencias
+        .Where(c => idsCompetencias.Contains(c.CompetenciaId))
+        .ToListAsync();
+
+    foreach (var competencia in competencias)
+        iniciativa.Competencias.Add(competencia);
+}
+
+var propietario = await contexto.Usuarios.FindAsync(iniciativa.PropietarioId);
+if (propietario != null)
+    iniciativa.Miembros.Add(propietario);
+
 contexto.Iniciativas.Add(iniciativa);
 await contexto.SaveChangesAsync();
 ```
@@ -149,15 +171,23 @@ public class Iniciativa
 }
 ```
 
-El DTO de entrada acepta campos editables y referencias proporcionadas por el cliente, como `Competencias` y `Etiquetas`; no acepta el identificador generado ni las fechas de creación, que decide el servidor. El DTO de salida incluye el identificador como texto, propietario, fechas y colecciones para representar el recurso creado. El identificador se serializa con el nombre `_id` para el contrato JSON:
+El DTO de entrada acepta campos editables y referencias proporcionadas por el cliente, como los IDs numéricos de `Competencias` y los nombres de `Etiquetas`; no acepta el identificador generado ni las fechas de creación, que decide el servidor. El DTO de salida incluye el identificador como texto, el ID y el nombre completo del propietario, fechas y colecciones para representar el recurso creado. El identificador se serializa con el nombre `_id` para el contrato JSON:
 
 ```csharp
 public record IniciativaDto(
     [property: JsonPropertyName("_id")] string IniciativaId,
-    string Titulo,
-    string Resumen,
-    // ...
-    string PropietarioId,
+    String Titulo,
+    String Tipo,
+    String Resumen,
+    String Descripcion,
+    String Problema,
+    String Beneficiados,
+    String Categoria,
+    int CantidadIntegrantes,
+    String Visibilidad,
+    String Estado,
+    String PropietarioId,
+    String PropietarioNombre,
     DateOnly FechaCreacion,
     DateOnly FechaUltimaModificacion,
     List<Competencia> Competencias,
@@ -167,23 +197,38 @@ public record IniciativaDto(
 );
 ```
 
-La conversión ocurre en el servicio: `CrearIniciativaAsync` convierte los campos de entrada en una entidad y guarda; luego `ObtenerIniciativaAsync` proyecta la entidad consultada a `IniciativaDto` con `Select`. El controlador devuelve ese DTO, no la entidad.
+La conversión ocurre en el servicio: `CrearIniciativaAsync` convierte los campos de entrada en una entidad y guarda; luego `ObtenerIniciativaAsync` proyecta la entidad consultada a `IniciativaDto` con `Select`. La proyección obtiene `PropietarioNombre` consultando al usuario propietario y combina nombre, primer apellido y segundo apellido cuando existe. El controlador devuelve ese DTO, no la entidad raíz.
 
-Si la ruta devolviera directamente la entidad, el contrato HTTP quedaría acoplado al esquema de persistencia y a las navegaciones de EF. Podrían exponerse campos internos que no se necesitan, cambiar la respuesta al modificar el modelo, serializar más datos de los previstos o producir ciclos al serializar relaciones. Los DTO permiten definir expresamente qué recibe y qué devuelve cada ruta. En este proyecto, algunas colecciones del DTO de salida aún usan tipos de entidad (`Competencia`, `Usuario`, etc.); para aislar completamente la respuesta también se podrían crear DTOs específicos para esos elementos.
+Si la ruta devolviera directamente la entidad, el contrato HTTP quedaría acoplado al esquema de persistencia y a las navegaciones de EF. Podrían exponerse campos internos que no se necesitan, cambiar la respuesta al modificar el modelo, serializar más datos de los previstos o producir ciclos al serializar relaciones. Los DTO permiten definir expresamente qué recibe y qué devuelve cada ruta. En este proyecto, algunas colecciones del DTO de salida aún usan tipos de entidad (`Competencia`, `Usuario`, etc.). En particular, `Miembros` usa `Usuario`, cuya entidad incluye `ClaveHash`; como los endpoints de iniciativas son públicos y no se ignora esa propiedad en la serialización JSON, las respuestas incluyen los hashes de contraseña de los miembros. Debe reemplazarse por un DTO de miembro que solo incluya los campos públicos necesarios y excluir los hashes de las respuestas antes de exponer la API fuera del entorno de desarrollo.
 
 ## Pregunta 4. Records
 
 El proyecto usa records posicionales para contratos de datos, por ejemplo:
 
 ```csharp
-public record CrearIniciativaDto(string? Titulo, string? Resumen, /* ... */);
+public record CrearIniciativaDto(
+    string? Titulo,
+    string? Tipo,
+    string? Resumen,
+    string? Descripcion,
+    string? Problema,
+    string? Beneficiados,
+    string? Categoria,
+    int? CantidadIntegrantes,
+    string? Visibilidad,
+    string? Estado,
+    string? PropietarioId,
+    List<int>? Competencias,
+    List<string>? Etiquetas,
+    List<string>? Miembros
+);
 
 public record AgregarMiembro(int? MiembroId);
 ```
 
-También se usa `IniciativaDto` como record de salida. Son tipos principalmente destinados a transportar valores; la declaración posicional hace compacta la definición de sus campos y constructor.
+Todos los DTOs se crearon como records, ya que los DTOs se utilizan para mover información de un lado a otro y no es necesario que sean mutables. En esta caso los DTOs mueven datos del cliente REACT al API .NET para crear, modificar o eliminar registros en la Base de Datos.
 
-Un `record` posicional genera un constructor con esos parámetros y propiedades correspondientes (normalmente `init` en un record de referencia), además de `Deconstruct`, igualdad basada en valores, `GetHashCode` y una representación `ToString`. `init` permite asignar la propiedad durante la inicialización, pero impide volver a asignarla después; puede crearse una copia con `with`. Esto no significa inmutabilidad profunda: una propiedad que contiene una `List<T>` todavía puede referirse a una lista mutable.
+Un `record` genera un constructor con esos parámetros y propiedades correspondientes, además de `Deconstruct`, igualdad basada en valores, `GetHashCode` y una representación `ToString`. `init` permite asignar la propiedad durante la inicialización, pero no deja volver a asignarla después; puede crearse una copia con `with`.
 
 Las entidades (`Iniciativa`, `Usuario`) se declararon como clases mutables. EF Core materializa y rastrea instancias para detectar cambios de sus propiedades y relaciones; en el CRUD se modifican colecciones y fechas antes de `SaveChangesAsync`. Además, la igualdad por valor que aportan los records no suele representar la identidad de una entidad, cuya identidad proviene de su llave primaria. EF Core puede mapear records en ciertos escenarios, así que no es una imposibilidad técnica; para estas entidades rastreadas, las clases son la elección práctica y coherente con el modelo mutable.
 
@@ -223,4 +268,4 @@ El campo `tipo` se conserva en `CrearIniciativaDto`, se valida contra los valore
 - **MongoDB:** el servicio arma el documento y sus referencias `ObjectId` explícitamente; el repositorio inserta o actualiza el documento. Su esquema flexible permite guardar juntos datos que se leen juntos y facilita evolucionar la forma de los documentos. A cambio, las referencias no son llaves foráneas de Mongo: la consistencia entre documentos y los `$lookup` o actualizaciones relacionadas quedan a cargo de la aplicación.
 - **SQL Server:** las tablas, tipos, llaves primarias, llaves foráneas y restricciones se definen en el esquema. EF Core administra el seguimiento de cambios y genera las sentencias SQL; las restricciones relacionales protegen la integridad referencial. Se gana normalización y validación en la base de datos, aunque una consulta relacionada puede requerir joins y los cambios de estructura necesitan coordinarse con el esquema y el código.
 
-En resumen, MongoDB permite una estructura de documento más flexible, pero el código debe mantener referencias y consistencia. SQL Server aporta estructura y relaciones explícitas verificadas por el motor; EF Core reduce el trabajo manual de consultas y persistencia, aunque no elimina la necesidad de diseñar el esquema ni de comprender el SQL que ejecuta.
+En resumen, MongoDB permite una estructura de documento más flexible, pero el código debe mantener referencias y consistencia. SQL Server aporta estructura y relaciones explícitas verificadas por el motor; EF Core reduce el trabajo manual de consultas y persistencia, aunque no elimina la necesidad de diseñar el esquema ni de comprender el SQL que ejecuta. En mi caso decidí diseñar la base SQL a mano y implementar el contexto, y una vez se definen bien las realciones en el contexto se simplifica mucho la inserción y extracción de Datos. 

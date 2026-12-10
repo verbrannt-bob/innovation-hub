@@ -1,96 +1,148 @@
 # Innovation Hub
- 
-Proyecto del curso SOFT-12 — Desarrollo Web Full Stack.
- 
-**Estudiante:** Roberto González 
-**Sección:** SCV2    **Periodo:** III cuatrimestre 2026
-**Docente:** Alvaro Cordero
- 
-## Descripción
- 
-Aplicación web que permite publicar ideas, necesidades y retos,
-declarar las competencias que cada iniciativa requiere y conformar
-equipos interdisciplinarios dentro de la comunidad universitaria.
- 
-## Estructura del repositorio
- 
-- `avance1/` — prototipo con HTML, CSS, JavaScript, Bootstrap y Sass
-  - `paginas/` — pantallas del prototipo
-  - `css/`     — estilos de los archivos
-  - `datos/`   — archivos JSON con datos simulados
-  - `js/`      — módulos de JavaScript
-  - `scss/`    — variables y parciales de Sass
-  - `css/`     — hoja de estilos compilada
-- `README.md` — Nos permite explicar qué es innovation-hub
-- `.gitignore` — Nos permite excluir ciertos archivos
- 
-## Cómo ejecutar
- 
-Abrir `avance1/index.html` en el navegador. No requiere instalación.
-Se recomienda utilizar ventana de incognito para evitar problemas con el Local Storage.
- 
-## Decisiones de diseño
- 
-Se escogio una paleta de azules para el diseño de la página.
-Se aplico el diseño mobile first para asegurar la responsividada.
-Se utilizaron iconos de FontAwesome para darle un poco de personalidad a la página.
- 
-## Resumen de commits|| # |
 
-<!-- INICIO TABLA COMMITS -->
-| # | Fecha | Hash | Mensaje |
-|---|-------|------|---------|
-| 1 | 2026-09-08 | 76adcc0 | Crear estructura del avance 1 y documentacion inicial |
-| 2 | 2026-09-08 | 4a755e6 | Creación de tabla de commits en el README |
-| 3 | 2026-09-08 | d168472 | "Probar automatización de tabla con git hook" |
-| 4 | 2026-09-08 | f14b6f2 | Segunda prueba de automatización con git hook |
-| 5 | 2026-09-08 | 4a6e3f8 | Tercer prueba de automatización de tabla con git hook |
-| 6 | 2026-09-22 | 383e65e | Inicializaci[on de toda la parte de estilos del proyecto Sass y compilaci[on de CSS |
-| 7 | 2026-09-22 | d0697f9 | Estructura inicial del html con el bootstrap incorporado |
-| 8 | 2026-09-22 | 4306124 | Actualización del Readme con la información de los integrantes |
-| 9 | 2026-09-23 | 6338984 | Reorganizacion de los estilos sass, como ejemplo para diseñar a futuro |
-| 10 | 2026-09-23 | 499003f | Creacion de la pagina de catalogos y la funcionalidad basica de cargar informacion de datos json |
-| 11 | 2026-09-24 | e8b42a1 | Completar creacion automatica de tarjetas de iniciativas para el catalogo |
-| 12 | 2026-09-24 | 2a10ce4 | Crear barra de busqueda y boron de filtro para el catalogo Solo Mobile. Aun sin funcionalidad |
-| 13 | 2026-09-25 | 1fa3f1a | Agregar funcionalidad de filtros de busqueda y categoria en el catalogo |
-| 14 | 2026-09-26 | 7f8644a | Corregir bug al eliminar los filtros de categoria |
-| 15 | 2026-09-26 | d3ae011 | Cambiar el EventListener al boton de cerrado en lugar de toda la alerta de filtro de categoria |
-| 16 | 2026-09-26 | e961ac2 | Configurar responsibidad a los elementos del catalogo |
-| 17 | 2026-09-26 | 9b0ed36 | Agregar Iniciativas al iniciativas.json |
-| 18 | 2026-09-26 | daa6924 | Funcionalidad de cargar informacion en la pagina de detalles de Iniciativa |
-| 19 | 2026-09-26 | 772fda5 | Agregar estilos a la pagina de detalle de iniciativa |
-| 20 | 2026-09-27 | 2358036 | Agregar friltros de tipo y competencia al Catalogo |
-| 21 | 2026-09-27 | f7716ff | Diseño y responsividad del perfil de usuario |
-| 22 | 2026-09-27 | e567c0d | Funcion de eliminar con confirmacion en detalle de Iniciativa |
-| 23 | 2026-09-27 | 91a0fbb | Actualizar tabla de commits en el README |
-| 24 | 2026-09-27 | 0d381ab | Crear el formulario de Solicitud de inscripcion |
-| 25 | 2026-09-27 | 82eeba1 | Modificar header con nuevos estilos |
-| 26 | 2026-09-27 | 339958f | Ajustes al manejo de las visibilidades en el Catalogo y en la pagina de detalle |
-| 27 | 2026-09-27 | 9a65d6e | Agregar páginas para editar con funcionalidad de carga y edición de datos |
-| 28 | 2026-09-27 | 3b02684 | Modificar visibilidad en ejemplo de iniciativas, agregar página para nueva iniciativa y validaciones sobre el formulario |
-| 29 | 2026-09-27 | ab61c93 | Agregar entrada a la tabla de commits en el README para la funcionalidad de edición de datos |
-| 30 | 2026-09-27 | ef617e5 | Resolución de conflictos entre commits |
-| 31 | 2026-09-27 | 175067f | Actualizar pagina de inicio |
-| 32 | 2026-09-27 | 92c87a4 | Corregir Header en todas las paginas |
-| 33 | 2026-09-27 | d336725 | Merge branch 'main' of https://github.com/melendez17/innovation-hub Merge de nueva pagina de inicio |
-| 34 | 2026-09-27 | 9ec8295 | Comentarios de diseño en el readme |
-| 35 | 2026-11-04 | 1225235 | Creación de proyecto con vite |
-| 36 | 2026-11-04 | 338a4bd | Generación de tarjetas de iniciativa |
-| 37 | 2026-11-05 | 36ca4b8 | Componente de Encabezado |
-| 38 | 2026-11-06 | 34bf48d | Componentes de Barra de Busqueda y Filtro |
-| 39 | 2026-11-07 | 2441d5a | Funcionalidad de mostrar tarjetas de iniciativa dependiendo de su nivel de visibilidad |
-| 40 | 2026-11-07 | d618188 | Crear proyecto servidor para manejar el Backend |
-| 41 | 2026-11-07 | b761144 | Crear Rrepository, Service, Controlle y Routes para colección Iniciativas con funcionalidad GET[ |
-| 42 | 2026-11-07 | 31593cd | Crear Repository, Service, Controller y Rutes para la colección usuarios con funcionalidad GET |
-| 43 | 2026-11-07 | 25689ad | POST de coleccion Iniciativas |
-| 44 | 2026-11-08 | b08e02c | Correcciones para completar la funcionalidad POST de iniciativas |
-| 45 | 2026-11-08 | 9f0aca1 | Crear validacion de campos para Usuarios y agregar la funcionalidad POST |
-| 46 | 2026-11-08 | 27167b3 | PATCH para agragar miembros y DELETE en iniciativas |
-| 47 | 2026-11-08 | 22e0bfa | Crear IniciatiaApi y cargar las tarjetas de iniciativa desde la base de datos |
-| 48 | 2026-11-08 | 1caa500 | Incorporar ReactRouter para navegar las diferentes paginas |
-| 49 | 2026-11-08 | c88e23a | Cargar detalles de Iniciativa en la pagina de detalles |
-<!-- FIN TABLA COMMITS -->
+## Comentarios Avance Final
+Para la Tarea 3 diseñe la base de datos completa y ya había adelantado los Modelos del API, por lo que podrán encontrar los Modelos de todas las Tablas. Hubo alguna cosas que no tome en cuenta en la tarea por lo que tuve que hacer algunos ajustes al diseño de la DB entregado en la Tarea.
 
-Para activar la actualización automática de la tabla de commits antes de cada commit, ejecuta:
-```bash
-cp herramientas/tabla-commits.sh .git/hooks/pre-commit
+No contaba con conocimiento de como usar seguridad con hash para autenticación, pero intenté hacer la implementación completa.
+
+Debido a el estado incompleto del Avance 2 debí corregir varios bugs en el cliente REACT y aproveche para agregar funcionalidades que faltaban.
+
+## Selección de CRUDs
+ - CRUD CATEGORÍA A: **Iniciativas**
+ - CRUD CATEGORÍA B: **Solicitudes de Participación**
+
+## Requisitos
+
+- Visual Studio Code y la extensión **SQL Server (mssql)**.
+- Una instancia local o accesible de Microsoft SQL Server.
+- .NET 10 SDK.
+- Node.js y npm.
+
+## Preparar SQL Server desde VS Code
+
+1. Instala y abre la extensión **SQL Server (mssql)**.
+2. Desde la paleta de comandos (`Ctrl+Shift+P`), ejecuta **MS SQL: Connect** y conecta a tu instancia. Usa autenticación de Windows o SQL Server, según la configuración local. Para crear la base de datos, conecta inicialmente a `master`.
+3. Abre `servidor-net/sql/crearSQL.sql` y ejecuta el script completo con **Execute** (o `F5`) en el editor SQL.
+4. Conecta a la base de datos `DBInnovationHub`, abre `servidor-net/sql/datosPruebaSQL.sql` y ejecuta el script completo.
+
+`crearSQL.sql` elimina y vuelve a crear `DBInnovationHub`. **Ejecutarlo de nuevo borra los datos existentes de esa base de datos.** Asegúrate de seleccionar la instancia SQL correcta y de que no haya otras conexiones activas a esa base.
+
+El script de datos inserta catálogos y usuarios de prueba. Todos los usuarios de prueba tienen la contraseña de desarrollo `Password123!`; no uses esa contraseña fuera de una base local de desarrollo.
+
+## Configurar User Secrets
+
+La API obtiene la cadena SQL de `ConnectionStrings:innovation-hub` y el secreto de firma JWT de `Jwt:Password`. Ambos valores se guardan localmente con .NET User Secrets, no en el repositorio. El `UserSecretsId` ya está definido en `servidor-net/servidor-net.csproj`, por lo que no es necesario inicializarlo.
+
+Abre una terminal de PowerShell en la raíz del repositorio y ejecuta:
+
+```powershell
+Set-Location .\servidor-net
+
+dotnet user-secrets set "ConnectionStrings:innovation-hub" "Server=localhost;Database=DBInnovationHub;Trusted_Connection=True;TrustServerCertificate=True"
+```
+
+Si tu instancia usa otro nombre, sustituye `localhost` por el servidor correcto; por ejemplo, `localhost\SQLEXPRESS`. Si usas autenticación de SQL Server en lugar de autenticación de Windows, la cadena tiene esta forma:
+
+```text
+Server=localhost;Database=DBInnovationHub;User Id=TU_USUARIO;Password=TU_CONTRASENA;TrustServerCertificate=True
+```
+
+En PowerShell, guarda esa cadena en User Secrets (reemplazando los valores de ejemplo):
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:innovation-hub" "Server=localhost;Database=DBInnovationHub;User Id=TU_USUARIO;Password=TU_CONTRASENA;TrustServerCertificate=True"
+```
+
+Genera y guarda un secreto aleatorio para JWT:
+
+```powershell
+dotnet user-secrets set "Jwt:Password" "UnaClaveSecretaSuperSeguraDeAlMenos32Caracteres!"
+```
+
+Ejecuta estos comandos desde `servidor-net`. `Program.cs` carga User Secrets al iniciar y la API no arranca si falta `Jwt:Password`. Esta configuración es para desarrollo local; no publiques secretos ni expongas la API fuera de un entorno seguro.
+
+## Ejecutar la aplicación
+
+Inicia la API en una terminal:
+
+```powershell
+Set-Location .\servidor-net
+dotnet restore
+dotnet run --launch-profile http
+```
+
+El perfil `http` inicia la API en `http://localhost:3000`.
+
+En otra terminal, inicia el cliente:
+
+```powershell
+Set-Location .\cliente
+npm ci
+npm run dev
+```
+
+Abre la dirección que muestra Vite, normalmente `http://localhost:5173`. El archivo `cliente/.env` debe contener:
+
+```dotenv
+VITE_API_URL=http://localhost:3000/api
+```
+
+Si no tienes `cliente/.env`, copia `cliente/.env.example` a `cliente/.env`. El servidor permite solicitudes CORS desde `http://localhost:5173`, que es el origen de desarrollo configurado.
+
+Para validar cambios del cliente:
+
+```powershell
+Set-Location .\cliente
+npm run build
+npm run lint
+```
+
+## Estructura y arquitectura del sistema
+
+```mermaid
+flowchart LR
+    Browser[ Navegador ] --> React[ Cliente React + Vite :5173 ]
+    React -->|HTTP JSON, token Bearer cuando aplica| API[ ASP.NET Core API :3000 ]
+    API --> Auth[ Middleware JWT ]
+    Auth --> Controllers[ Controladores ]
+    Controllers --> Services[ Servicios de aplicación ]
+    Services --> EF[ EF Core / InnovationHubContext ]
+    EF --> SQL[( SQL Server: DBInnovationHub )]
+```
+
+El cliente contiene las páginas, formularios, estado de autenticación y funciones HTTP. La API recibe las solicitudes en los controladores, delega validaciones y operaciones a los servicios y usa EF Core para consultar o persistir datos. Las rutas protegidas validan el token JWT; los catálogos y algunas consultas de lectura son públicas.
+
+### Carpetas principales
+
+```text
+innovation-hub/
+├── cliente/                 Aplicación React con Vite
+│   └── src/
+│       ├── api/              Llamadas HTTP al backend
+│       ├── autenticacion/    Sesión y contexto de autenticación
+│       ├── components/       Formularios y componentes reutilizables
+│       ├── dataPrueba/       Constantes de interfaz
+│       ├── paginas/          Páginas de la aplicación
+│       ├── scss/             Estilos Sass
+│       ├── assets/           Recursos gráficos
+│       ├── App.jsx           Rutas principales
+│       └── main.jsx          Punto de entrada React
+├── servidor-net/            Backend activo: ASP.NET Core y EF Core
+│   ├── Controllers/          Endpoints HTTP
+│   ├── Datos/                DbContext y acceso a datos
+│   ├── Dtos/                 Contratos de entrada y salida
+│   ├── Modelos/              Entidades de SQL Server
+│   ├── Servicios/            Lógica de negocio
+│   ├── Utilidades/           Constantes y utilidades
+│   ├── sql/                  Crear esquema y cargar datos de prueba
+│   ├── Properties/           Perfiles de ejecución
+│   ├── Program.cs            Configuración e inicio de la API
+│   ├── servidor-net.csproj   Framework y dependencias
+│   └── pruebas.http          Ejemplos para probar la API
+├── servidor/                Backend Express/MongoDB anterior
+├── docs/                    Documentación adicional del proyecto
+├── avance1/                 Prototipo inicial estático
+└── herramientas/            Scripts de apoyo
+```
+
+El cliente actual apunta a `servidor-net` mediante `VITE_API_URL`; `servidor/` es la implementación anterior con Express y MongoDB.
