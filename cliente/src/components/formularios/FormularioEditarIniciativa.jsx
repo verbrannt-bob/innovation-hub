@@ -91,9 +91,10 @@ function FormularioEditarIniciativa() {
     }
 
     const handleEliminarMiembro = async (miembroId, email) => {
+        setError(null)
         // Impedir que se intente eliminar al propietario
         if (email === iniciativa.propietario?.email) {
-            alert('No se puede eliminar al propietario de la iniciativa.')
+            setError('No se puede eliminar al propietario de la iniciativa.')
             return
         }
 

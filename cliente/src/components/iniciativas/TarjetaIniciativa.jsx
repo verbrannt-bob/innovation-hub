@@ -4,12 +4,12 @@ function TarjetaIniciativa({ iniciativa, usuarioActivo }) {
     if (!iniciativa) return null
 
     const emailUsuario = usuarioActivo?.email ?? ''
-    const emailPropietario = iniciativa.propietario?.email ?? ''
+    const esPropietario = String(usuarioActivo?._id ?? '') === String(iniciativa.propietarioId ?? '')
 
     // Si la iniciativa es privada y el usuario no es el propietario, no se muestra
-    if (iniciativa.visibilidad === "Privada" && emailUsuario !== emailPropietario) return null
+    if (iniciativa.visibilidad === "Privada" && !esPropietario) return null
 
-    if (iniciativa.visibilidad === "Restringida" && emailUsuario !== emailPropietario) {
+    if (iniciativa.visibilidad === "Restringida" && !esPropietario) {
         return (
             <article className="col-11 col-sm-5 col-lg-3 p-2 tarjeta-iniciativa d-flex flex-column gap-1 justify-content-between">
                 <div className="d-flex justify-content-between gap-3 encabezado-tarjeta">
@@ -34,14 +34,11 @@ function TarjetaIniciativa({ iniciativa, usuarioActivo }) {
     }
 
     if (
-        (iniciativa.visibilidad === "Institucional" && emailUsuario.endsWith("@ucenfotec.ac.cr")) || 
-        iniciativa.visibilidad === "Pública" || 
-        emailUsuario === emailPropietario
+        (iniciativa.visibilidad === "Institucional" && emailUsuario.endsWith("@ucenfotec.ac.cr")) ||
+        iniciativa.visibilidad === "Pública" ||
+        esPropietario
     ) {
-        // Nombre del propietario seguro (evita undefined/null)
-        const nombrePropietario = iniciativa.propietario 
-            ? `${iniciativa.propietario.nombre || ''} ${iniciativa.propietario.apellido1 || ''}`.trim()
-            : 'Sin propietario'
+        const nombrePropietario = iniciativa.propietarioNombre || 'Sin propietario'
 
         return (
             <article className="col-11 col-sm-5 col-lg-3 p-2 tarjeta-iniciativa d-flex flex-column gap-1 justify-content-between">

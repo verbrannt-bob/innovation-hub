@@ -35,6 +35,11 @@ public class IniciativaServicio
                 i.Visibilidad,
                 i.Estado,
                 i.PropietarioId.ToString(),
+                contexto.Usuarios
+                    .Where(u => u.UsuarioId == i.PropietarioId)
+                    .Select(u => u.Nombre + " " + u.Apellido1 +
+                        (u.Apellido2 == null || u.Apellido2 == "" ? "" : " " + u.Apellido2))
+                    .FirstOrDefault() ?? string.Empty,
                 i.FechaCreacion,
                 i.FechaUltimaModificacion,
                 i.Competencias.ToList(),
@@ -62,6 +67,11 @@ public class IniciativaServicio
                 i.Visibilidad,
                 i.Estado,
                 i.PropietarioId.ToString(),
+                contexto.Usuarios
+                    .Where(u => u.UsuarioId == i.PropietarioId)
+                    .Select(u => u.Nombre + " " + u.Apellido1 +
+                        (u.Apellido2 == null || u.Apellido2 == "" ? "" : " " + u.Apellido2))
+                    .FirstOrDefault() ?? string.Empty,
                 i.FechaCreacion,
                 i.FechaUltimaModificacion,
                 i.Competencias.ToList(),

@@ -17,6 +17,7 @@ public record IniciativaDto(
         String Visibilidad,
         String Estado,
         String PropietarioId,
+        String PropietarioNombre,
         DateOnly FechaCreacion,
         DateOnly FechaUltimaModificacion,
         List<Competencia> Competencias,

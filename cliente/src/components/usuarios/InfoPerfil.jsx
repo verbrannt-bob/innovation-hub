@@ -20,6 +20,7 @@ function InfoPerfil({ id }) {
     const [error, setError] = useState(null)
     const [iniciativas, setIniciativas] = useState([])
     const [errorIniciativas, setErrorIniciativas] = useState(null)
+    const [cargandoIniciativas, setCargandoIniciativas] = useState(true)
 
 
     const [listaCompetencias, setListaCompetencias] = useState([])
@@ -46,10 +47,14 @@ function InfoPerfil({ id }) {
 
     useEffect(() => {
         async function cargarIniciativas() {
+            setCargandoIniciativas(true)
+            setErrorIniciativas(null)
             try {
                 setIniciativas(await obtenerIniciativas() ?? [])
             } catch (e) {
                 setErrorIniciativas(e.message)
+            } finally {
+                setCargandoIniciativas(false)
             }
         }
         cargarIniciativas()
@@ -220,6 +225,7 @@ function InfoPerfil({ id }) {
             <div className="col-12 mt-3">
                 <h3 className="etiqueta">Iniciativas</h3>
                 {errorIniciativas && <p className="text-danger">Error al cargar iniciativas: {errorIniciativas}</p>}
+                {cargandoIniciativas && <p className="text-muted">Cargando iniciativas...</p>}
                 <h4 className="h6 mt-3">Como propietario</h4>
                 <div>
                     {iniciativasPropias.map((iniciativa) => (
@@ -234,7 +240,7 @@ function InfoPerfil({ id }) {
                             </NavLink>
                         </div>
                     ))}
-                    {iniciativasPropias.length === 0 && <p className="text-muted">No tiene iniciativas como propietario.</p>}
+                    {!cargandoIniciativas && !errorIniciativas && iniciativasPropias.length === 0 && <p className="text-muted">No tiene iniciativas como propietario.</p>}
                 </div>
                 <h4 className="h6 mt-3">Como miembro</h4>
                 <div>
@@ -250,7 +256,7 @@ function InfoPerfil({ id }) {
                             </NavLink>
                         </div>
                     ))}
-                    {iniciativasComoMiembro.length === 0 && <p className="text-muted">No tiene iniciativas como miembro.</p>}
+                    {!cargandoIniciativas && !errorIniciativas && iniciativasComoMiembro.length === 0 && <p className="text-muted">No tiene iniciativas como miembro.</p>}
                 </div>
             </div>
         </section>

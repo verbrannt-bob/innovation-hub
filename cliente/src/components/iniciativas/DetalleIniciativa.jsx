@@ -88,7 +88,7 @@ function DetalleIniciativa({ id }) {
                         <h2 className="titulo-iniciativa m-0">{iniciativa.titulo}</h2>
                         <p className="mt-1 text-muted">
                             Por <span className="propietario-iniciativa">
-                                {`${iniciativa.propietario?.nombre ?? ''} ${iniciativa.propietario?.apellido1 ?? ''} ${iniciativa.propietario?.apellido2 ?? ''}`}
+                                {iniciativa.propietarioNombre || 'Sin propietario'}
                             </span>
                         </p>
                     </div>

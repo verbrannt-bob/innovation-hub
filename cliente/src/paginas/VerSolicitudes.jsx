@@ -22,6 +22,7 @@ function VerSolicitudes() {
     const [cargando, setCargando] = useState(true)
     const [procesandoId, setProcesandoId] = useState(null)
     const [error, setError] = useState(null)
+    const [errorAccion, setErrorAccion] = useState(null)
 
     useEffect(() => {
         async function cargar() {
@@ -55,11 +56,14 @@ function VerSolicitudes() {
 
     const handleAceptar = async (solicitudId) => {
         setProcesandoId(solicitudId)
+        setErrorAccion(null)
         try {
             await aceptarSolicitudApi(solicitudId)
-            setSolicitudes(prev => prev.filter(s => s._id !== solicitudId))
+            setSolicitudes(prev => prev.map(s =>
+                s._id === solicitudId ? { ...s, estado: 'Aceptada' } : s
+            ))
         } catch (err) {
-            alert(err.message || "Error al aceptar la solicitud.")
+            setErrorAccion(err.message || 'Error al aceptar la solicitud.')
         } finally {
             setProcesandoId(null)
         }
@@ -67,11 +71,14 @@ function VerSolicitudes() {
 
     const handleRechazar = async (solicitudId) => {
         setProcesandoId(solicitudId)
+        setErrorAccion(null)
         try {
             await rechazarSolicitudApi(solicitudId)
-            setSolicitudes(prev => prev.filter(s => s._id !== solicitudId))
+            setSolicitudes(prev => prev.map(s =>
+                s._id === solicitudId ? { ...s, estado: 'Rechazada' } : s
+            ))
         } catch (err) {
-            alert(err.message || "Error al rechazar la solicitud.")
+            setErrorAccion(err.message || 'Error al rechazar la solicitud.')
         } finally {
             setProcesandoId(null)
         }
@@ -86,6 +93,8 @@ function VerSolicitudes() {
                 <NavLink to={`/iniciativa/${id}`} className="btn btn-outline-secondary btn-sm mb-4">
                     <FontAwesomeIcon icon={faArrowLeft} className="me-1" /> Volver a la Iniciativa
                 </NavLink>
+
+                {errorAccion && <div className="alert alert-danger" role="alert">{errorAccion}</div>}
 
                 {solicitudes.length > 0 ? (
                     solicitudes.map(solicitud => (
