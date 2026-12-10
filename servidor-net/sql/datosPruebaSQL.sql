@@ -31,43 +31,44 @@ INSERT INTO Interes (Nombre) VALUES
 ('Emprendimiento Social');
 
 -- 4. Usuario (DisponibilidadDetalles solo cuando DisponibilidadId = 5 'Otro')
+-- Contraseña de desarrollo para todos estos usuarios: Password123!
 INSERT INTO Usuario (
     Email, Nombre, Apellido1, Apellido2, ClaveHash, Tipo, Carrera,
     FechaRegistro, Estado, DisponibilidadId, DisponibilidadDetalles, Descripcion
 ) VALUES
 (
     'asolis@ucenfotec.ac.cr', 'Ana', 'Solís', 'Méndez',
-    'HASH_PRUEBA_1234567890', 'Estudiante', 'Ingeniería en Software',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Estudiante', 'Ingeniería en Software',
     '2026-01-15', 'Activa', 2, NULL,
     'Desarrolladora backend apasionada por arquitecturas limpias y soluciones con impacto social.'
 ),
 (
     'cvargas@ucenfotec.ac.cr', 'Carlos', 'Vargas', 'Rojas',
-    'HASH_PRUEBA_1234567890', 'Docente', 'Ciencias de la Computación',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Docente', 'Ciencias de la Computación',
     '2026-01-20', 'Activa', 5, 'Reuniones virtuales martes y jueves de 6:00 PM a 8:00 PM',
     'Profesor e investigador enfocado en inteligencia artificial aplicada y mentoría de proyectos.'
 ),
 (
     'lfernandez@ucenfotec.ac.cr', 'Lucía', 'Fernández', NULL,
-    'HASH_PRUEBA_1234567890', 'Estudiante', 'Diseño Gráfico y Digital',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Estudiante', 'Diseño Gráfico y Digital',
     '2026-02-02', 'Activa', 2, NULL,
     'Diseñadora de experiencia de usuario con enfoque en accesibilidad e interfaces móviles.'
 ),
 (
     'dmora@ucenfotec.ac.cr', 'Diego', 'Mora', 'Castro',
-    'HASH_PRUEBA_1234567890', 'Administrativo', 'Administración de Empresas',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Administrativo', 'Administración de Empresas',
     '2026-02-10', 'Activa', 3, NULL,
     'Especialista en validación de modelos de negocio, finanzas y estrategia comercial.'
 ),
 (
     'vchaves@ucenfotec.ac.cr', 'Valeria', 'Chaves', 'Gómez',
-    'HASH_PRUEBA_1234567890', 'Estudiante', 'Ingeniería Industrial',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Estudiante', 'Ingeniería Industrial',
     '2026-02-18', 'Activa', 1, NULL,
     'Enfocada en optimización de procesos, sostenibilidad y analítica de datos.'
 ),
 (
     'jperez@ucenfotec.ac.cr', 'Jorge', 'Pérez', 'León',
-    'HASH_PRUEBA_1234567890', 'Estudiante', 'Ingeniería Civil',
+    'AQAAAAIAAYagAAAAEFtuGpswn8G9Pg3io2CdYmwK7Ye8Vf3fgAzrBvn8IPvCitS3tZh1594esN0h5qFKEw==', 'Estudiante', 'Ingeniería Civil',
     '2026-01-10', 'Inactiva', 4, NULL,
     'Cuenta pausada temporalmente por intercambio académico.'
 )

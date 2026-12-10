@@ -195,7 +195,15 @@ public class AuthServicio
         {
             return null;
         }
-        PasswordVerificationResult resultado = hasher.VerifyHashedPassword(usuario, usuario.ClaveHash, datos.Password!);
+        PasswordVerificationResult resultado;
+        try
+        {
+            resultado = hasher.VerifyHashedPassword(usuario, usuario.ClaveHash, datos.Password!);
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
         if (resultado == PasswordVerificationResult.Failed)
         {
             return null;
