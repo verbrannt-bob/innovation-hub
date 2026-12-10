@@ -32,7 +32,9 @@ function Catalogo() {
       (iniciativa.titulo?.toLowerCase().includes(termino)) ||
       (iniciativa.resumen?.toLowerCase().includes(termino)) ||
       (iniciativa.descripcion?.toLowerCase().includes(termino)) ||
-      (iniciativa.etiquetas?.some(tag => tag.toLowerCase().includes(termino)))
+      (iniciativa.etiquetas?.some(tag =>
+        (typeof tag === 'string' ? tag : tag?.nombre)?.toLowerCase().includes(termino)
+      ))
     )
 
     return coincideCategoria && coincideTipo && coincideCompetencia && coincideTexto
