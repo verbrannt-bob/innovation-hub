@@ -1,14 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import FormularioBase from './FormularioBase'
-
-const TIPOS_MIEMBRO = ['Estudiante', 'Docente', 'Administrativo']
-const DISPONIBILIDADES = [
-    { id: 1, nombre: 'Parcial' },
-    { id: 2, nombre: 'Medio Tiempo' },
-    { id: 3, nombre: 'Tiempo Completo' },
-    { id: 4, nombre: 'Otro' }
-]
-const DISPONIBILIDAD_OTRA_ID = 4
+import { obtenerDisponibilidades } from '../../api/iniciativasApi'
+import { TIPOS_MIEMBRO } from '../../dataPrueba/iniciativas'
 
 function FormularioRegistroUsuario({ onRegistroExitoso }) {
     const [formData, setFormData] = useState({
@@ -27,9 +20,26 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
 
     const [cargando, setCargando] = useState(false)
     const [error, setError] = useState(null)
+    const [disponibilidades, setDisponibilidades] = useState([])
 
     const [interesInput, setInteresInput] = useState('')
     const [intereses, setIntereses] = useState([])
+
+    useEffect(() => {
+        async function cargarDisponibilidades() {
+            try {
+                setDisponibilidades(await obtenerDisponibilidades())
+            } catch (err) {
+                setError(err.message)
+            }
+        }
+        cargarDisponibilidades()
+    }, [])
+
+    const disponibilidadSeleccionada = disponibilidades.find(
+        disponibilidad => disponibilidad.disponibilidadId === Number(formData.disponibilidadId)
+    )
+    const seleccionoOtraDisponibilidad = disponibilidadSeleccionada?.nombre.trim().toLocaleLowerCase() === 'otro'
 
     // Agregar un interés al presionar Enter o Coma
     const handleInteresKeyDown = (e) => {
@@ -76,7 +86,7 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
             return
         }
 
-        if (Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID) {
+        if (seleccionoOtraDisponibilidad) {
             if (!formData.disponibilidadDetalles.trim()) {
                 setError('Escriba los detalles de su disponibilidad.')
                 return
@@ -94,7 +104,7 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                 await onRegistroExitoso({
                     ...formData,
                     disponibilidadId: Number(formData.disponibilidadId),
-                    disponibilidadDetalles: Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID
+                    disponibilidadDetalles: seleccionoOtraDisponibilidad
                         ? formData.disponibilidadDetalles.trim()
                         : null,
                     intereses
@@ -253,11 +263,13 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                         className="form-select form-select-sm"
                         value={formData.disponibilidadId}
                         onChange={(e) => {
-                            const disponibilidadId = e.target.value
+                            const disponibilidadId = e.target.value ? Number(e.target.value) : ''
                             setFormData(prev => ({
                                 ...prev,
                                 disponibilidadId,
-                                disponibilidadDetalles: disponibilidadId === String(DISPONIBILIDAD_OTRA_ID)
+                                disponibilidadDetalles: disponibilidades.find(
+                                    disponibilidad => disponibilidad.disponibilidadId === Number(disponibilidadId)
+                                )?.nombre.trim().toLocaleLowerCase() === 'otro'
                                     ? prev.disponibilidadDetalles
                                     : ''
                             }))
@@ -265,14 +277,14 @@ function FormularioRegistroUsuario({ onRegistroExitoso }) {
                         required
                     >
                         <option value="">Seleccione una disponibilidad</option>
-                        {DISPONIBILIDADES.map(disponibilidad => (
-                            <option key={disponibilidad.id} value={disponibilidad.id}>
-                                {disponibilidad.nombre}
+                        {disponibilidades.map(disponibilidad => (
+                            <option key={disponibilidad.disponibilidadId} value={disponibilidad.disponibilidadId}>
+                                {disponibilidad.nombre} — {disponibilidad.detalles}
                             </option>
                         ))}
                     </select>
                 </div>
-                {Number(formData.disponibilidadId) === DISPONIBILIDAD_OTRA_ID && (
+                {seleccionoOtraDisponibilidad && (
                     <div className="col-12 col-md-6">
                         <label htmlFor="disponibilidadDetalles" className="form-label fw-semibold mb-1">
                             Detalles de disponibilidad <span className="text-danger">*</span>

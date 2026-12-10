@@ -1,19 +1,42 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import FormularioBase from './FormularioBase'
-import { COMPETENCIAS, ROLES_DISPONIBLES, DISPONIBILIDADES } from '../../dataPrueba/iniciativas.js'
-
-
+import { ROLES_DISPONIBLES } from '../../dataPrueba/iniciativas.js'
+import { obtenerCompetencias, obtenerDisponibilidades } from '../../api/iniciativasApi'
 
 function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitudEnviada }) {
     const [formData, setFormData] = useState({
         mensajePresentacion: '',
-        competenciaAportar: COMPETENCIAS[0] || '',
+        competenciaId: '',
         rolDesempenar: ROLES_DISPONIBLES[0],
-        disponibilidad: DISPONIBILIDADES[2]
+        disponibilidadId: '',
+        detalleDisponibilidad: ''
     })
 
     const [cargando, setCargando] = useState(false)
     const [error, setError] = useState(null)
+    const [competencias, setCompetencias] = useState([])
+    const [disponibilidades, setDisponibilidades] = useState([])
+
+    useEffect(() => {
+        async function cargarCatalogos() {
+            try {
+                const [listaCompetencias, listaDisponibilidades] = await Promise.all([
+                    obtenerCompetencias(),
+                    obtenerDisponibilidades()
+                ])
+                setCompetencias(listaCompetencias)
+                setDisponibilidades(listaDisponibilidades)
+            } catch (err) {
+                setError(err.message)
+            }
+        }
+        cargarCatalogos()
+    }, [])
+
+    const disponibilidadSeleccionada = disponibilidades.find(
+        disponibilidad => disponibilidad.disponibilidadId === Number(formData.disponibilidadId)
+    )
+    const seleccionoOtraDisponibilidad = disponibilidadSeleccionada?.nombre.trim().toLocaleLowerCase() === 'otro'
 
     const handleChange = (e) => {
         const { name, value } = e.target
@@ -31,23 +54,31 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
             setError('Por favor escriba un mensaje de presentación.')
             return
         }
+        if (!formData.competenciaId || !formData.disponibilidadId) {
+            setError('Seleccione una competencia y una disponibilidad.')
+            return
+        }
+        if (seleccionoOtraDisponibilidad && !formData.detalleDisponibilidad.trim()) {
+            setError('Escriba los detalles de su disponibilidad.')
+            return
+        }
 
         setCargando(true)
 
         const nuevaSolicitud = {
-            iniciativaId: iniciativaId,
-            usuarioSolicitanteId: usuarioSesion?._id,
-            mensajePresentacion: formData.mensajePresentacion.trim(),
-            competenciaAportar: formData.competenciaAportar,
-            rolDesempenar: formData.rolDesempenar,
-            disponibilidad: formData.disponibilidad,
-            fechaSolicitud: new Date().toISOString(),
-            estado: 'Pendiente'
+            iniciativaId: Number(iniciativaId),
+            competenciaId: Number(formData.competenciaId),
+            disponibilidadId: Number(formData.disponibilidadId),
+            detalleDisponibilidad: seleccionoOtraDisponibilidad
+                ? formData.detalleDisponibilidad.trim()
+                : null,
+            mensaje: formData.mensajePresentacion.trim(),
+            rol: formData.rolDesempenar
         }
 
         try {
             if (onSolicitudEnviada) {
-                onSolicitudEnviada(nuevaSolicitud)
+                await onSolicitudEnviada(nuevaSolicitud)
             }
         } catch (err) {
             setError(err.message || 'Error al procesar la solicitud.')
@@ -83,6 +114,7 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
                     id="mensajePresentacion"
                     name="mensajePresentacion"
                     rows="3"
+                    maxLength={100}
                     className="form-control form-control-sm"
                     placeholder="Explica brevemente por qué deseas unirte y cómo puedes contribuir..."
                     value={formData.mensajePresentacion}
@@ -98,14 +130,19 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
                     </label>
                     <select
                         id="competenciaAportar"
-                        name="competenciaAportar"
+                        name="competenciaId"
                         className="form-select form-select-sm"
-                        value={formData.competenciaAportar}
-                        onChange={handleChange}
+                        value={formData.competenciaId}
+                        onChange={(e) => setFormData(prev => ({
+                            ...prev,
+                            competenciaId: e.target.value ? Number(e.target.value) : ''
+                        }))}
+                        required
                     >
-                        {COMPETENCIAS.map((comp, idx) => (
-                            <option key={idx} value={comp}>
-                                {comp}
+                        <option value="">Seleccione una competencia</option>
+                        {competencias.map(comp => (
+                            <option key={comp.competenciaId} value={comp.competenciaId}>
+                                {comp.nombre}
                             </option>
                         ))}
                     </select>
@@ -113,7 +150,7 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
 
                 <div className="col-12 col-md-6">
                     <label htmlFor="rolDesempenar" className="form-label fw-semibold mb-1">
-                        Rol a desempeñar
+                        Rol a desempeñar <span className="text-danger">*</span>
                     </label>
                     <select
                         id="rolDesempenar"
@@ -121,6 +158,7 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
                         className="form-select form-select-sm"
                         value={formData.rolDesempenar}
                         onChange={handleChange}
+                        required
                     >
                         {ROLES_DISPONIBLES.map((rol, idx) => (
                             <option key={idx} value={rol}>
@@ -137,18 +175,45 @@ function FormularioSolicitudIniciativa({ iniciativaId, usuarioSesion, onSolicitu
                 </label>
                 <select
                     id="disponibilidad"
-                    name="disponibilidad"
+                    name="disponibilidadId"
                     className="form-select form-select-sm"
-                    value={formData.disponibilidad}
-                    onChange={handleChange}
+                    value={formData.disponibilidadId}
+                    onChange={(e) => setFormData(prev => ({
+                        ...prev,
+                        disponibilidadId: e.target.value ? Number(e.target.value) : '',
+                        detalleDisponibilidad: disponibilidades.find(
+                            disponibilidad => disponibilidad.disponibilidadId === Number(e.target.value)
+                        )?.nombre.trim().toLocaleLowerCase() === 'otro'
+                            ? prev.detalleDisponibilidad
+                            : ''
+                    }))}
+                    required
                 >
-                    {DISPONIBILIDADES.map((disp, idx) => (
-                        <option key={idx} value={disp}>
-                            {disp}
+                    <option value="">Seleccione una disponibilidad</option>
+                    {disponibilidades.map(disp => (
+                        <option key={disp.disponibilidadId} value={disp.disponibilidadId}>
+                            {disp.nombre} — {disp.detalles}
                         </option>
                     ))}
                 </select>
             </div>
+            {seleccionoOtraDisponibilidad && (
+                <div className="mb-3">
+                    <label htmlFor="detalleDisponibilidad" className="form-label fw-semibold mb-1">
+                        Detalles de disponibilidad <span className="text-danger">*</span>
+                    </label>
+                    <textarea
+                        id="detalleDisponibilidad"
+                        name="detalleDisponibilidad"
+                        rows="2"
+                        maxLength={100}
+                        className="form-control form-control-sm"
+                        value={formData.detalleDisponibilidad}
+                        onChange={handleChange}
+                        required
+                    />
+                </div>
+            )}
         </FormularioBase>
     )
 }

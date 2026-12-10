@@ -63,9 +63,9 @@ function InfoPerfil({ id }) {
             try {
                 const comps = await obtenerCompetencias()
                 setListaCompetencias(comps)
-                if (comps.length > 0) setCompetenciaSeleccionada(comps[0]._id)
+                if (comps.length > 0) setCompetenciaSeleccionada(comps[0].competenciaId)
             } catch (err) {
-                console.error("Error al cargar competencias:", err)
+                setError(err.message)
             }
         }
         if (mostrarForm) cargarCatalogo()
@@ -77,21 +77,20 @@ function InfoPerfil({ id }) {
         if (!competenciaSeleccionada) return
 
         // Buscar el objeto completo de la competencia seleccionada para extraer su nombre
-        const compObjeto = listaCompetencias.find(c => c._id === competenciaSeleccionada)
+        const compObjeto = listaCompetencias.find(c => c.competenciaId === Number(competenciaSeleccionada))
         if (!compObjeto) return
 
         setGuardandoComp(true)
         try {
             const usuarioActualizado = await agregarCompetenciaAUsuario(
                 usuario._id,
-                compObjeto._id,
-                compObjeto.nombre,
+                compObjeto.competenciaId,
                 nivelSeleccionado
             )
-            setUsuario(usuarioActualizado)
+            setUsuario(await obtenerUsuarioId(usuario._id) ?? usuarioActualizado)
             setMostrarForm(false)
         } catch (err) {
-            console.log(err.message)
+            setError(err.message)
         } finally {
             setGuardandoComp(false)
         }
@@ -146,7 +145,7 @@ function InfoPerfil({ id }) {
                                 onChange={(e) => setCompetenciaSeleccionada(e.target.value)}
                             >
                                 {listaCompetencias.map((comp) => (
-                                    <option key={comp._id} value={comp._id}>
+                                    <option key={comp.competenciaId} value={comp.competenciaId}>
                                         {comp.nombre}
                                     </option>
                                 ))}
@@ -187,7 +186,7 @@ function InfoPerfil({ id }) {
 
                 <div>
                     {usuario.competencias?.map((competencia) => (
-                        <p className="card m-0 mt-1 p-1 d-flex flex-row align-items-center gap-3 tarjeta-perfil" key={competencia._id || competencia}>
+                        <p className="card m-0 mt-1 p-1 d-flex flex-row align-items-center gap-3 tarjeta-perfil" key={`${competencia.competenciaId}-${competencia.nivel}`}>
                             <FontAwesomeIcon icon={faCheck} size="xs" color="#00a896" />
                             <span>{competencia.nombre + " - " + competencia.nivel}</span>
                         </p>

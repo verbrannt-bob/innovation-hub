@@ -142,7 +142,7 @@ function DetalleIniciativa({ id }) {
                         <h3 className="etiqueta">Competencias Requeridas</h3>
                         <div className="d-flex gap-2 flex-wrap mt-2">
                             {iniciativa.competencias?.map((competencia) => (
-                                <p className="card m-0 px-2 py-1 d-flex flex-row align-items-center gap-2 tarjeta-competencia" key={competencia._id}>
+                                <p className="card m-0 px-2 py-1 d-flex flex-row align-items-center gap-2 tarjeta-competencia" key={competencia.competenciaId}>
                                     <FontAwesomeIcon icon={faCheck} size="xs" color="#00a896" />
                                     <span>{competencia.nombre}</span>
                                 </p>

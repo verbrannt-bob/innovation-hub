@@ -1,10 +1,10 @@
 import ListaIniciativas from '../components/iniciativas/ListaIniciativas'
 import Pagina from '../components/layout/Pagina.jsx'
-import { CATEGORIAS, TIPOS, COMPETENCIAS } from '../dataPrueba/iniciativas.js'
+import { CATEGORIAS, TIPOS } from '../dataPrueba/iniciativas.js'
 import BarraBusqueda from '../components/filtros/BarraBusqueda.jsx'
 import Filtro from '../components/filtros/Filtro.jsx'
 import { useState, useEffect } from 'react'
-import { obtenerIniciativas } from '../api/iniciativasApi.js'
+import { obtenerCompetencias, obtenerIniciativas } from '../api/iniciativasApi.js'
 import { useAuth } from '../autenticacion/AuthContext.jsx'
 
 function Catalogo() {
@@ -15,6 +15,7 @@ function Catalogo() {
   const { usuario } = useAuth()
 
   const [iniciativas, setIniciativas] = useState([])
+  const [competencias, setCompetencias] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
 
@@ -40,8 +41,12 @@ function Catalogo() {
   useEffect(() => {
     async function cargar() {
       try {
-        const listaIniciativas = await obtenerIniciativas()
+        const [listaIniciativas, listaCompetencias] = await Promise.all([
+          obtenerIniciativas(),
+          obtenerCompetencias()
+        ])
         setIniciativas(listaIniciativas ?? [])
+        setCompetencias(listaCompetencias ?? [])
       } catch (err) {
         setError(err.message)
       } finally {
@@ -80,7 +85,7 @@ function Catalogo() {
       <BarraBusqueda valor={busqueda} onCambiar={setBusqueda}>
         <Filtro nombre='Categorías' opciones={CATEGORIAS} valor={filtroCategoria} onCambiar={setFiltroCategoria} />
         <Filtro nombre='Tipos' opciones={TIPOS} valor={filtroTipo} onCambiar={setFiltroTipo} />
-        <Filtro nombre='Competencias' opciones={COMPETENCIAS} valor={filtroCompetencia} onCambiar={setFiltroCompetencia} />
+        <Filtro nombre='Competencias' opciones={competencias.map(competencia => competencia.nombre)} valor={filtroCompetencia} onCambiar={setFiltroCompetencia} />
       </BarraBusqueda>
 
       <ListaIniciativas iniciativas={visibles} usuarioActivo={usuario ?? null} />

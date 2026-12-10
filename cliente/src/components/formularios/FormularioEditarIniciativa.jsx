@@ -60,7 +60,7 @@ function FormularioEditarIniciativa() {
                     cantidadIntegrantes: iniRes.cantidadIntegrantes ?? 1,
                     visibilidad: iniRes.visibilidad ?? VISIBILIDADES[0],
                     estado: iniRes.estado ?? ESTADOS[0],
-                    competencias: iniRes.competencias?.map(c => c._id || c) ?? []
+                    competencias: iniRes.competencias?.map(c => c.competenciaId ?? c) ?? []
                 })
             } catch (err) {
                 setError(err.message)
@@ -76,6 +76,15 @@ function FormularioEditarIniciativa() {
         setFormData(prev => ({
             ...prev,
             [name]: value
+        }))
+    }
+
+    const handleCompetenciaToggle = (competenciaId) => {
+        setFormData(prev => ({
+            ...prev,
+            competencias: prev.competencias.includes(competenciaId)
+                ? prev.competencias.filter(idCompetencia => idCompetencia !== competenciaId)
+                : [...prev.competencias, competenciaId]
         }))
     }
 
@@ -284,6 +293,25 @@ function FormularioEditarIniciativa() {
             </div>
 
             {/* GESTIÓN DE MIEMBROS (SOLO ELIMINAR) */}
+            <div className="mb-3">
+                <label className="form-label fw-semibold mb-1">Competencias requeridas</label>
+                <div className="card p-2 bg-light border-light d-flex flex-row flex-wrap gap-2">
+                    {catalogoCompetencias.map(competencia => {
+                        const seleccionada = formData.competencias.includes(competencia.competenciaId)
+                        return (
+                            <button
+                                type="button"
+                                key={competencia.competenciaId}
+                                className={`btn btn-sm ${seleccionada ? 'btn-primary' : 'btn-outline-secondary'}`}
+                                onClick={() => handleCompetenciaToggle(competencia.competenciaId)}
+                            >
+                                {competencia.nombre}
+                            </button>
+                        )
+                    })}
+                </div>
+            </div>
+
             <div className="mb-3 border rounded p-3 bg-light">
                 <h6 className="fw-bold mb-2">Miembros Actuales ({miembros.length})</h6>
                 <div className="d-flex flex-column gap-2">

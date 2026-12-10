@@ -31,7 +31,7 @@ function FormularioIniciativa({ usuarioSesion, onIniciativaCreada }) {
                 const res = await obtenerCompetencias()
                 setCatalogoCompetencias(res ?? [])
             } catch (err) {
-                console.error("Error al cargar competencias:", err)
+                setError(err.message)
             }
         }
         cargarComps()
@@ -343,13 +343,13 @@ function FormularioIniciativa({ usuarioSesion, onIniciativaCreada }) {
                 <label className="form-label fw-semibold mb-1">Competencias requeridas</label>
                 <div className="card p-2 bg-light border-light d-flex flex-row flex-wrap gap-2">
                     {catalogoCompetencias.map((comp) => {
-                        const seleccionada = formData.competenciasSeleccionadas.includes(comp._id)
+                        const seleccionada = formData.competenciasSeleccionadas.includes(comp.competenciaId)
                         return (
                             <button
                                 type="button"
-                                key={comp._id}
+                                key={comp.competenciaId}
                                 className={`btn btn-sm ${seleccionada ? 'btn-primary' : 'btn-outline-secondary'}`}
-                                onClick={() => handleCompetenciaToggle(comp._id)}
+                                onClick={() => handleCompetenciaToggle(comp.competenciaId)}
                             >
                                 {comp.nombre}
                             </button>

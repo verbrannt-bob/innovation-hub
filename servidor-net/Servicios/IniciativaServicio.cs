@@ -142,24 +142,9 @@ public class IniciativaServicio
         // Replace lines 133-144 in IniciativaServicio.cs:
         if (dto.Competencias != null && dto.Competencias.Count > 0)
         {
-            var idsUnicos = new HashSet<int>();
-            bool formatoValido = true;
-
-            foreach (var idStr in dto.Competencias)
-            {
-                if (int.TryParse(idStr, out int id) && id > 0)
-                    idsUnicos.Add(id);
-                else
-                {
-                    formatoValido = false;
-                    break;
-                }
-            }
-
-            if (!formatoValido)
-            {
+            var idsUnicos = dto.Competencias.ToHashSet();
+            if (idsUnicos.Any(id => id < 1))
                 errores["Competencias"] = "Uno o más IDs de competencias tienen formato inválido.";
-            }
             else
             {
                 int existentes = await contexto.Competencias
@@ -206,7 +191,7 @@ public class IniciativaServicio
         // 2. Competencias: se cargan del contexto para insertar solo en IniciativaCompetencia
         if (dto.Competencias != null && dto.Competencias.Count > 0)
         {
-            var idsCompetencias = dto.Competencias.Select(int.Parse).Distinct().ToList();
+            var idsCompetencias = dto.Competencias.Distinct().ToList();
             var competencias = await contexto.Competencias
                 .Where(c => idsCompetencias.Contains(c.CompetenciaId))
                 .ToListAsync();

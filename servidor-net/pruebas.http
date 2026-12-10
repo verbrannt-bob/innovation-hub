@@ -5,11 +5,27 @@
 @nuevoUsuarioId = {{registro.response.body.$.id}}
 @nuevaIniciativaId = {{crearIniciativa.response.body.$._id}}
 @nuevaSolicitudId = {{crearSolicitud.response.body.$._id}}
+@competenciaId = {{competencias.response.body.$[0].competenciaId}}
+@competenciaId2 = {{competencias.response.body.$[1].competenciaId}}
+@competenciaId3 = {{competencias.response.body.$[2].competenciaId}}
+@disponibilidadId = {{disponibilidades.response.body.$[0].disponibilidadId}}
 
 
 ### ============================================================================
 ### 1. USUARIOS Y AUTENTICACIÓN (/api/usuarios)
 ### ============================================================================
+
+# @name disponibilidades
+GET {{api}}/disponibilidades
+Accept: application/json
+
+###
+
+# @name competencias
+GET {{api}}/competencias
+Accept: application/json
+
+###
 
 # @name registro
 POST {{api}}/usuarios/registro
@@ -24,8 +40,8 @@ Content-Type: application/json
   "confirmarPassword": "Password123!",
   "tipo": "Estudiante",
   "carrera": "Ingeniería en Software",
-  "disponibilidadId": 5,
-  "disponibilidadDetalles": "Lunes y miércoles después de las 5:00 PM",
+  "disponibilidadId": {{disponibilidadId}},
+  "disponibilidadDetalles": null,
   "descripcion": "Desarrollador full-stack interesado en proyectos de innovación educativa.",
   "aceptaTerminos": true,
   "intereses": [
@@ -91,7 +107,7 @@ Content-Type: application/json
   "visibilidad": "Pública",
   "estado": "En formación de equipo",
   "propietarioId": "1",
-  "competencias": ["1", "2", "4"],
+  "competencias": [{{competenciaId}}, {{competenciaId2}}, {{competenciaId3}}],
   "etiquetas": ["Innovación", "Comunidad", "Web"]
 }
 
@@ -158,8 +174,8 @@ Content-Type: application/json
 
 {
   "iniciativaId": 1,
-  "competenciaId": 8,
-  "disponibilidadId": 1,
+  "competenciaId": {{competenciaId}},
+  "disponibilidadId": {{disponibilidadId}},
   "detalleDisponibilidad": null,
   "mensaje": "Me gustaría aportar con análisis de datos y métricas de impacto ambiental para EcoRuta.",
   "rol": "Analista de Datos"

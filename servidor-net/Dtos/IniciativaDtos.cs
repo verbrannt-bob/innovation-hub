@@ -38,7 +38,7 @@ public record CrearIniciativaDto(
     string? Visibilidad,
     string? Estado,
     string? PropietarioId,
-    List<string>? Competencias,
+    List<int>? Competencias,
     List<string>? Etiquetas,
     List<string>? Miembros
 );

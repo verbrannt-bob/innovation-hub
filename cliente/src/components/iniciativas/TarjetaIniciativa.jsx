@@ -26,7 +26,7 @@ function TarjetaIniciativa({ iniciativa, usuarioActivo }) {
                 <div className="competencias d-flex flex-column">
                     <p className="etiqueta">Competencias Requeridas: </p>
                     {iniciativa.competencias?.map((competencia, index) => (
-                        <p key={competencia._id || index}>{competencia.nombre || competencia}</p>
+                        <p key={competencia.competenciaId || index}>{competencia.nombre || competencia}</p>
                     ))}
                 </div>
             </article>
@@ -67,7 +67,7 @@ function TarjetaIniciativa({ iniciativa, usuarioActivo }) {
                 <div className="competencias d-flex flex-column">
                     <p className="etiqueta">Competencias Requeridas: </p>
                     {iniciativa.competencias?.map((competencia, index) => (
-                        <p key={competencia._id || index}>{competencia.nombre || competencia}</p>
+                        <p key={competencia.competenciaId || index}>{competencia.nombre || competencia}</p>
                     ))}
                 </div>
                 <NavLink to={`/iniciativa/${iniciativa._id}`} className="btn btn-primary btn-detalles-iniciativa">Detalle</NavLink>

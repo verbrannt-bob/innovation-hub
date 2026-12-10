@@ -123,8 +123,12 @@ export function obtenerCompetencias() {
     return pedir('/competencias')
 }
 
-export function agregarCompetenciaAUsuario(usuarioId, competenciaId, nombre, nivel) {
-    return pedir(`/usuarios/${usuarioId}/competencia`, 'PATCH', { competenciaId, nombre, nivel }, true)
+export function obtenerDisponibilidades() {
+    return pedir('/disponibilidades')
+}
+
+export function agregarCompetenciaAUsuario(usuarioId, competenciaId, nivel) {
+    return pedir(`/usuarios/${usuarioId}/competencias`, 'POST', { competenciaId, nivel }, true)
 }
 
 export function crearSolicitud(datosSolicitud) {
